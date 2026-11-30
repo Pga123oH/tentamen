@@ -132,7 +132,7 @@ const SKIPPED = [
 return {
   id: "2",
   tab: "Sesi 2",
-  tabSub: "Dinding abdomen & GIT bawah",
+  tabSub: "Abdomen & GIT bawah",
   kicker: "Blok I.3 · Praktikum Anatomi · Sesi 2",
   title: "Dinding Abdomen & Saluran Cerna Bawah",
   lede: "Hasil mencocokkan rekaman praktikum dengan PPT Ajar Atrium. Isinya: apa yang terlihat di preparat, apa yang kemungkinan keluar saat tentamen, dan apa saja yang ditekankan asisten.",

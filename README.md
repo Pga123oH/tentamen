@@ -6,11 +6,11 @@ Bukan kunci resmi.
 
 ## Struktur
 
-- `data/sesi1.js`, `data/sesi2.js`: isi tiap sesi. Koreksi isi di sini.
+- `data/sesi1.js`, `data/sesi2.js`, `data/sesi3.js`: isi tiap sesi. Koreksi isi di sini.
 - `app.js`: logika halaman (pilih sesi, pencarian, filter, centang).
-- Link langsung ke sesi tertentu: `?sesi=1`, `?sesi=2`.
+- Link langsung ke sesi tertentu: `?sesi=1`, `?sesi=2`, `?sesi=3`.
 
 ## Menambah sesi baru
 
-1. Salin `data/sesi2.js` menjadi `data/sesi3.js`, ganti `id`, `storageKey`, dan isinya.
-2. Tambahkan `<script src="data/sesi3.js"></script>` di `index.html` sebelum `app.js`.
+1. Salin `data/sesi3.js` menjadi `data/sesi4.js`, ganti `id`, `storageKey`, dan isinya.
+2. Tambahkan `<script src="data/sesi4.js"></script>` di `index.html` sebelum `app.js`.
