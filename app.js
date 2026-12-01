@@ -211,7 +211,7 @@ function setSession(id, { scroll } = {}) {
   $("#lede-remarks").textContent = S.ledes.remarks;
   $("#lede-cek").textContent = S.ledes.cek;
   $("#ppt-name").textContent = S.pptName;
-  document.title = `${S.tab} · ${S.title} · Catatan Praktikum Anatomi`;
+  document.title = `${S.tab} · ${S.title} · Anggota Gelap Asisten`;
   document.querySelectorAll("#sessions button").forEach(b => {
     const on = b.dataset.s === S.id;
     b.classList.toggle("on", on);
@@ -272,3 +272,15 @@ topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smoo
 
 // Enter on the search box closes the phone keyboard so results are visible.
 $("#q").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
+
+/* ---------- mode switcher: matikan tautan ke situs kuliah selama belum online ---------- */
+if (location.protocol.startsWith("http")) {
+  fetch("../lecture/", { method: "HEAD", cache: "no-store" }).then(r => {
+    if (r.ok) return;
+    document.querySelectorAll('.modes a[href^="../lecture/"]').forEach(a => {
+      a.removeAttribute("href");
+      a.setAttribute("aria-disabled", "true");
+      a.title = "Segera hadir";
+    });
+  }).catch(() => {});
+}

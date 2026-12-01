@@ -1,4 +1,4 @@
-# Catatan Praktikum Anatomi · Blok I.3
+# Catatan Anggota Gelap Asisten · Anatomi (Blok I.3)
 
 Situs statis yang merangkum praktikum anatomi per sesi: struktur yang terlihat di preparat, sinyal tentamen, dan catatan asisten. Dirangkum dari rekaman praktikum dan PPT Ajar Atrium.
 
