@@ -7,8 +7,10 @@ Bukan kunci resmi.
 ## Struktur
 
 - `data/sesi1.js`, `data/sesi2.js`, `data/sesi3.js`: isi tiap sesi. Koreksi isi di sini.
-- `app.js`: logika halaman (pilih sesi, pencarian, filter, centang).
+- `app.js`: logika halaman (pilih sesi, tab bagian, mode gelap, pencarian, filter, centang).
+- `style.css`: tampilan terang dan gelap.
 - Link langsung ke sesi tertentu: `?sesi=1`, `?sesi=2`, `?sesi=3`.
+- Link langsung ke bagian tertentu: tambahkan `#struktur`, `#kata-asisten`, `#klinis`, `#cek`, atau `#tidak-dibahas`.
 
 ## Menambah sesi baru
 

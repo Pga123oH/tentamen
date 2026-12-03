@@ -1,4 +1,5 @@
-/* Logika halaman. Data tiap sesi ada di folder data/ (sesi1.js, sesi2.js, ...).
+/* Logika halaman: pilih sesi, tab bagian, mode gelap, pencarian, filter, centang.
+   Data tiap sesi ada di folder data/ (sesi1.js, sesi2.js, ...).
    Menambah sesi baru: buat data/sesiN.js dengan bentuk yang sama, lalu tambahkan <script> di index.html. */
 
 const STRENGTH = { jelas: "Jelas", kuat: "Cukup kuat", kira: "Perkiraan", belum: "Belum pasti" };
@@ -30,7 +31,7 @@ moreBtn.addEventListener("click", () => {
   const open = $("#signal-list").classList.toggle("all");
   const hidden = SIGNALS.filter((x, i) => i >= SHOW_SIGNALS && !x.top).length;
   moreBtn.textContent = open ? "Ringkas lagi" : `Tampilkan ${hidden} sinyal lainnya`;
-  if (!open) $("#sinyal").scrollIntoView();
+  if (!open) scrollToContent();
 });
 
 function renderStatic() {
@@ -39,6 +40,7 @@ $("#signal-list").innerHTML = SIGNALS.map((x, i) => `
   <li class="signal${x.top ? " top" : ""}${i >= SHOW_SIGNALS && !x.top ? " extra" : ""}">
     <span class="rail s-${x.s}"></span>
     <div>
+      ${x.top ? '<span class="flag">Paling penting</span>' : ""}
       <h3>${esc(x.t)}</h3>
       <p>${esc(x.d)}</p>
       <div class="meta"><span class="tag">${STRENGTH[x.s]}</span><span>Slide ${esc(x.sl)}</span><span class="mono">${esc(x.w)}</span></div>
@@ -77,13 +79,28 @@ $("#checks").innerHTML = CHECKS.map(([t, rek, ppt, adv, w]) => `
 
 $("#skipped").innerHTML = SKIPPED.map(([t, sl]) => `<li><span>${esc(t)}</span><span>slide ${esc(sl)}</span></li>`).join("");
 $("#skipped-note").innerHTML = S.skippedNote || "";
+
+const counts = {
+  sinyal: SIGNALS.length,
+  struktur: ALL.length,
+  "kata-asisten": REMARKS.reduce((n, g) => n + g.items.length, 0),
+  klinis: CLINIC.length,
+  cek: CHECKS.length,
+  "tidak-dibahas": SKIPPED.length
+};
+document.querySelectorAll(".toc [data-count]").forEach(el => { el.textContent = counts[el.dataset.count]; });
 }
 
 /* ---------- structures: filter, search, checklist ---------- */
 let filter = "semua";
 let query = "";
-const isMobile = () => window.matchMedia("(max-width: 600px)").matches;
 let openGroups = new Set();
+
+function updateToggleAll() {
+  const btn = $("#toggle-all");
+  btn.disabled = Boolean(query) || filter !== "semua"; // search and filters already open everything
+  btn.textContent = openGroups.size === GROUPS.length ? "Tutup semua" : "Buka semua";
+}
 
 function highlight(text) {
   const safe = esc(text);
@@ -110,7 +127,7 @@ function renderGroups() {
     return `
       <div class="group${open ? " open" : ""}" data-g="${g.id}">
         <button type="button" class="group-head" aria-expanded="${open}"${forced ? " disabled" : ""}>
-          <span class="gh-text"><h3>${esc(g.t)}</h3><span class="slides">${esc(g.sl)} &middot; ${rows.length} struktur</span></span>
+          <span class="gh-text"><span class="gh-title">${esc(g.t)}</span><span class="slides">${esc(g.sl)} &middot; ${rows.length} struktur</span></span>
           <span class="count">${groupDone}/${g.items.length}</span>
           <span class="caret" aria-hidden="true"></span>
         </button>
@@ -133,12 +150,13 @@ function renderGroups() {
       </div>`;
   }).join("");
   $("#empty").hidden = shown > 0;
+  updateToggleAll();
   updateProgress();
 }
 
 function updateProgress() {
   const n = ALL.filter(id => done.has(id)).length;
-  $("#bar-fill").style.width = (n / ALL.length * 100) + "%";
+  $("#bar-fill").style.transform = `scaleX(${n / ALL.length})`;
   $("#progress-text").textContent = `${n}/${ALL.length} dikuasai`;
 }
 
@@ -167,7 +185,8 @@ $("#groups").addEventListener("click", e => {
     const open = g.classList.toggle("open");
     head.setAttribute("aria-expanded", open);
     open ? openGroups.add(g.dataset.g) : openGroups.delete(g.dataset.g);
-    if (!open && head.getBoundingClientRect().top < 0) head.scrollIntoView({ block: "start" });
+    updateToggleAll();
+    if (!open && head.getBoundingClientRect().top < 0) g.scrollIntoView({ block: "start" });
     return;
   }
   const item = e.target.closest(".item");
@@ -185,6 +204,11 @@ $("#chips").addEventListener("click", e => {
   renderGroups();
 });
 
+$("#toggle-all").addEventListener("click", () => {
+  openGroups = new Set(openGroups.size === GROUPS.length ? [] : GROUPS.map(g => g.id));
+  renderGroups();
+});
+
 let t;
 $("#q").addEventListener("input", e => {
   clearTimeout(t);
@@ -197,8 +221,8 @@ function setSession(id, { scroll } = {}) {
   ({ SIGNALS, GROUPS, REMARKS, CLINIC, CHECKS, SKIPPED } = S);
   ALL = GROUPS.flatMap(g => g.items.map(i => g.id + "|" + i[0]));
   try { done = new Set(JSON.parse(store.get(S.storageKey) || "[]")); } catch (e) { done = new Set(); }
-  // On phones only the first group starts open, so the list isn't long.
-  openGroups = new Set(isMobile() ? [GROUPS[0].id] : GROUPS.map(g => g.id));
+  // Only the first group starts open, so every group title is easy to reach.
+  openGroups = new Set([GROUPS[0].id]);
   filter = "semua";
   query = "";
   $("#q").value = "";
@@ -243,19 +267,62 @@ $("#sessions").addEventListener("click", e => {
   setSession(start || SESSIONS[0].id);
 }
 
-/* ---------- active section in nav ---------- */
-const nav = $(".toc-inner");
+/* ---------- section tabs: one section on screen at a time ---------- */
 const links = [...document.querySelectorAll(".toc a")];
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (!en.isIntersecting) return;
-    links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
-    const a = links.find(a => a.classList.contains("active"));
-    // Scroll only the nav strip sideways; never move the page itself.
-    if (a) nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
+const sections = [...document.querySelectorAll("main .sec")];
+
+// Bring the top of the section into view. On wide screens never push the reader further down;
+// on phones the header fills the screen, so jump straight to the section.
+function scrollToContent() {
+  const top = $("#shell").getBoundingClientRect().top + window.scrollY;
+  const phone = window.matchMedia("(max-width: 899px)").matches;
+  if (phone || window.scrollY > top) window.scrollTo({ top, behavior: "instant" });
+}
+
+function showSection() {
+  const wanted = location.hash.slice(1);
+  const id = sections.some(s => s.id === wanted) ? wanted : sections[0].id;
+  sections.forEach(s => { s.hidden = s.id !== id; });
+  links.forEach(a => {
+    if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
   });
-}, { rootMargin: "-45% 0px -50% 0px" });
-document.querySelectorAll("main .sec").forEach(s => obs.observe(s));
+}
+
+$(".toc").addEventListener("click", e => {
+  const a = e.target.closest("a");
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const hash = a.getAttribute("href");
+  if (location.hash !== hash) history.pushState(null, "", hash);
+  showSection();
+  scrollToContent();
+});
+window.addEventListener("popstate", showSection);
+window.addEventListener("hashchange", showSection);
+showSection();
+
+/* ---------- dark mode: ikut perangkat sampai tombolnya dipakai ---------- */
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  const dark = theme === "dark";
+  $("#theme").setAttribute("aria-pressed", dark);
+  $(".theme-label").textContent = dark ? "Terang" : "Gelap";
+  $("#theme").setAttribute("aria-label", dark ? "Ganti ke mode terang" : "Ganti ke mode gelap");
+  $('meta[name="theme-color"]').content = dark ? "#161513" : "#f7f4ee";
+}
+$("#theme").addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  // Choosing what the device already uses goes back to following the device.
+  if ((next === "dark") === systemDark.matches) { try { localStorage.removeItem("tentamen-theme"); } catch (e) {} }
+  else store.set("tentamen-theme", next);
+  applyTheme(next);
+});
+systemDark.addEventListener?.("change", e => {
+  if (!store.get("tentamen-theme")) applyTheme(e.matches ? "dark" : "light");
+});
+applyTheme(document.documentElement.getAttribute("data-theme"));
 
 /* ---------- back to top ---------- */
 const topBtn = $("#to-top");
