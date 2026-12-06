@@ -1,5 +1,6 @@
 /* Sesi 3 — Organ aksesori saluran cerna (glandula saliva, hepar, sistem bilier, pankreas, lien).
    Dirangkum dari rekaman praktikum + PPT Ajar Atrium "I.3 Sesi 3 Accessory Digestive Organ".
+   Dicek ulang dengan teks lengkap PPT (38 slide, termasuk label gambar) hasil ekstraksi Gemini.
    Transkrip tanpa timestamp, jadi kolom waktu berisi topik. "S1:" = slide PPT Sesi 1. */
 (window.SESSIONS = window.SESSIONS || []).push((() => {
 
@@ -14,10 +15,12 @@ const SIGNALS = [
   { t: "Segmen IVa dan IVb", d: "\"Catat\": A = atas, B = bawah.", s: "jelas", sl: "19", w: "Hepar" },
   { t: "Penamaan segmen fisiologis", d: "Tiga kata: kanan/kiri, atas = posterior / bawah = anterior, medial/lateral. Contoh: segmen 7 = posterolateral dextra hepatis.", s: "kuat", sl: "18–19", w: "Hepar" },
   { t: "Lobus caudatus vs quadratus", d: "Kontraintuitif: caudatus justru menghadap ke atas (dekat lig. venosum dan VCI); quadratus di bawah porta, dekat lig. teres dan vesica fellea.", s: "kuat", sl: "13", w: "Hepar" },
-  { t: "Takik di margo lien", d: "Trik dosen: takik kecil di tepi lien menandai margo superior. Tidak ada nama anatominya. \"Catat.\"", s: "kuat", sl: "36", w: "Lien" },
+  { t: "Takik di margo lien", d: "Trik dosen: takik kecil di tepi lien menandai margo superior. Di transkrip dibilang tidak ada namanya, tetapi diagram slide 36 melabelinya incisura splenica. \"Catat.\"", s: "kuat", sl: "36", w: "Lien" },
   { t: "A. vs v. lienalis", d: "Tidak bisa dibedakan di preparat. Cari yang tersambung ke truncus coeliacus, itu arterinya. \"Catat.\"", s: "kuat", sl: "36", w: "Lien" },
   { t: "Produksi saliva", d: "Saat istirahat terbanyak dari glandula submandibularis; saat makan dari glandula parotidea (serosa).", s: "kuat", sl: "4", w: "Glandula saliva" },
-  { t: "Inervasi glandula saliva", d: "Parotis oleh CN IX. Submandibularis dan sublingualis oleh CN VII. CN VII menembus parotis tetapi tidak menginervasinya.", s: "kuat", sl: "5", w: "Glandula saliva" }
+  { t: "Inervasi glandula saliva", d: "Parotis oleh CN IX. Submandibularis dan sublingualis oleh CN VII. CN VII menembus parotis tetapi tidak menginervasinya.", s: "kuat", sl: "5", w: "Glandula saliva" },
+  { t: "Slide bertanda \"baca speaker notes\"", d: "Slide 12 (lapisan hepar), 14 (fissura), dan 20 (impressio) ditandai \"Baca speaker notes\". Teks PPT yang tersedia tidak memuat notes, jadi isinya belum terbaca di sini. Buka PPT aslinya dan lihat bagian notes.", s: "jelas", sl: "12, 14, 20", w: "PPT" },
+  { t: "Slide \"Nice to know\"", d: "Trigonum cystohepaticum (Calot, slide 26) dan annular pancreas (slide 34) berlabel tambahan, bukan inti.", s: "kira", sl: "26, 34", w: "PPT" }
 ];
 
 const GROUPS = [
@@ -26,10 +29,10 @@ const GROUPS = [
     ["Glandula parotidea", "terlihat", "Di depan telinga (fossa retromandibularis). Glandula serosa.", "4–5", "Glandula saliva"],
     ["Ductus parotideus (Stensen)", "terlihat", "Horizontal ke depan di permukaan masseter, menembus buccinator. Variasi: bisa lebih dari satu ductus.", "5", "Glandula saliva"],
     ["Papilla parotidea", "terlihat", "Tonjolan berlubang di mukosa bukal (vestibulum oris) setinggi molar 2 atas (gigi 17 dan 27).", "5", "Glandula saliva"],
-    ["Glandula submandibularis", "terlihat", "Di trigonum submandibulare, di bawah angulus mandibulae. Seromukosa.", "6–7", "Glandula saliva"],
-    ["Ductus submandibularis (Wharton)", "terlihat", "Berjalan ke depan, bermuara di caruncula sublingualis. Di preparat terputus.", "6", "Glandula saliva"],
+    ["Glandula submandibularis", "terlihat", "Di trigonum submandibulare, di bawah angulus mandibulae, pada fovea submandibularis. Trigonum dibatasi corpus mandibulae serta venter anterior dan posterior m. digastricus. Seromukosa.", "6–7", "Glandula saliva"],
+    ["Ductus submandibularis (Wharton)", "terlihat", "Berjalan ke depan, bermuara di caruncula sublingualis. Berasal dari lobus profundus (m. mylohyoideus membagi kelenjar menjadi lobus superficialis dan profundus). Di preparat terputus.", "6", "Glandula saliva"],
     ["Caruncula sublingualis", "terlihat", "Tonjolan di dasar mulut, di samping frenulum linguae.", "6, 8", "Glandula saliva"],
-    ["Glandula sublingualis", "terlihat", "Di bawah lidah (fovea sublingualis). Seromukosa.", "8", "Glandula saliva"],
+    ["Glandula sublingualis", "terlihat", "Di bawah lidah (fovea sublingualis). Seromukosa. Ductusnya: ductus sublingualis major dan minor.", "8", "Glandula saliva"],
     ["Plica sublingualis", "terlihat", "Lipatan tempat bermuaranya ductus-ductus kecil glandula sublingualis.", "8", "Glandula saliva"],
     ["Frenulum linguae", "terlihat", "Jaringan ikat di garis tengah bawah lidah.", "—", "Glandula saliva"],
     ["Glandula saliva minor", "tidak", "Kecil-kecil di sepanjang dinding cavum oris, tanpa ductus. Dinamai sesuai lokasinya (palatinae, buccales, dst.).", "—", "Glandula saliva"],
@@ -53,10 +56,11 @@ const GROUPS = [
     ["Lobus dextra, sinistra, caudatus, quadratus", "terlihat", "Caudatus menghadap ke atas; quadratus di bawah porta.", "13, 15", "Hepar"],
     ["Impressio gastrica", "terlihat", "Di lobus sinistra.", "20", "Hepar"],
     ["Impressio renalis, colica, duodenalis", "terlihat", "Di lobus dextra; duodenalis kadang tidak tampak.", "20", "Hepar"],
-    ["Segmen hepar (Couinaud)", "belum", "8 segmen. I = caudatus; II–IV kiri (IVa atas, IVb bawah); V–VIII kanan.", "18–19", "Hepar"]
+    ["Impressio suprarenalis, oesophagea, tuber omentale", "belum", "Tiga lainnya di slide 20. Asisten bilang cukup hafal empat impressio di atas.", "20", "Hepar"],
+    ["Segmen hepar (Couinaud)", "belum", "8 segmen independen secara fungsional (arteri, vena, bilier). I = caudatus; II–IV kiri (IVa atas, IVb bawah); V–VIII kanan. Pars dextra: divisio lateralis VII, VI dan medialis VIII, V. Pars sinistra: medialis IV dan lateralis II, III. Garis Cantlie membagi dua pars menurut vena porta.", "15, 18–19", "Hepar"]
   ]},
   { id: "bilier", t: "Vesica fellea, saluran empedu, omentum", sl: "slide 21–25", items: [
-    ["Vesica fellea: fundus, corpus, collum", "terlihat", "Dindingnya tebal karena empedu sangat iritatif.", "24", "Sistem bilier"],
+    ["Vesica fellea: fundus, corpus, collum", "terlihat", "Dindingnya tebal karena empedu sangat iritatif. Collum menyambung ke ductus cysticus; corpus di fossa vesicae felleae; fundus menghadap inferoanterior.", "24", "Sistem bilier"],
     ["Plica mukosa vesica fellea", "terlihat", "Lipatan kecil di mukosa saat vesica fellea dibuka.", "—", "Sistem bilier"],
     ["Ductus cysticus dan plica spiralis", "sulit", "Plica spiralis ada di ductus cysticus, bukan di vesica fellea.", "24", "Sistem bilier"],
     ["Ductus hepaticus dexter, sinister, communis", "belum", "Kanan + kiri → hepaticus communis; + cysticus → choledochus.", "24–25", "Sistem bilier"],
@@ -74,12 +78,14 @@ const GROUPS = [
     ["Incisura pancreatis", "terlihat", "Cekungan antara processus uncinatus dan caput; dilewati a. dan v. mesenterica superior.", "28", "Pankreas"],
     ["Facies gastrica, renalis, colica lienis", "terlihat", "Tiga daerah yang dibatasi huruf Y terbalik.", "36", "Lien"],
     ["Hilum lienale", "terlihat", "Tempat masuk-keluar a. dan v. lienalis; menghadap ke kanan.", "36", "Lien"],
-    ["Margo superior dan inferior lienis", "sulit", "Satu tajam dan bertakik, satu tumpul. Lihat bagian Perlu dicek.", "36", "Lien"],
+    ["Margo superior dan inferior lienis", "sulit", "Satu tajam dan bertakik (incisura splenica), satu tumpul. Lihat bagian Perlu dicek.", "36", "Lien"],
+    ["Extremitas, ligamen, dan facies lain lien", "belum", "Extremitas anterior dan posterior (\"monggo\"). Ligamen: lig. gastrosplenicum (membawa aa. dan vv. gastricae breves) dan lig. splenorenale. Facies diaphragmatica dan visceralis juga dilabeli di diagram.", "36", "Lien"],
     ["A. dan v. lienalis", "sulit", "Tidak bisa dibedakan; arterinya yang tersambung ke truncus coeliacus.", "36", "Lien"]
   ]},
   { id: "embrio", t: "Embriologi (konsep)", sl: "slide 16, 34", items: [
     ["Hepar dan pankreas dari foregut", "belum", "Asisten sempat menyebut midgut lalu mengoreksi ke foregut.", "16, 34", "Embriologi"],
     ["Rotasi gaster 90° searah jarum jam", "belum", "Mesogastrium ventral → omentum minus (ke kanan); dorsal → omentum majus (ke kiri).", "16", "Embriologi"],
+    ["Derivat mesogastrium ventral (high yield)", "belum", "Slide 16: mesogastrium ventral → lig. falciforme; v. umbilicalis sinistra → lig. teres hepatis; ductus venosus → lig. venosum. Hepar membagi mesogastrium ventral jadi tiga: anterior lig. falciforme, posterior omentum minus, pembungkus hepar menjadi peritoneum viscerale dan lig. coronarium (area nuda tetap menempel ke diafragma).", "16", "Embriologi"],
     ["Hepatic bud dan pancreatic bud", "belum", "Ventral bud (kecil) berputar dan menyatu dengan dorsal bud (besar). Ventral → caput bagian bawah + processus uncinatus; dorsal → sisanya.", "34", "Embriologi"],
     ["Kenapa choledochus menyatu dengan ductus pancreaticus", "belum", "Hepatic bud dan pancreatic bud ventral berasal dari tempat yang sama dan ikut berputar bersama.", "16, 34", "Embriologi"]
   ]}
@@ -117,21 +123,21 @@ const CHECKS = [
   ["Nama segmen IVa", "Sempat disebut anteromedial, lalu posteromedial.", "Mengikuti aturan yang diajarkan (atas = posterior): IVa = posteromedial sinistra. Slide 19 hanya memberi nomor.", "Pakai posteromedial.", "Hepar"],
   ["Segmen V–VIII", "Disebut \"yang sisi kiri 5 6 7 8\".", "Slide 18–19: segmen V–VIII ada di hepar kanan.", "Kemungkinan salah ucap.", "Hepar"],
   ["Margo lien yang tajam", "Margo superior disebut lancip (acutus), lalu dijawab \"acutus di inferior\".", "Slide 36 hanya menyebut margo superior dan inferior. Pengetahuan umum (belum dicek ke buku): margo superior tajam dan bertakik.", "Cek ke atlas.", "Lien"],
+  ["Nama takik di margo lien", "Dibilang tidak ada nama anatominya.", "Diagram slide 36 melabeli incisura splenica.", "Boleh sebut incisura splenica; tetap hafalkan bahwa takik menandai margo superior.", "Lien"],
+  ["Isi \"speaker notes\" slide 12, 14, 20", "Tidak dibahas lisan secara utuh.", "Teks PPT yang dipakai tidak memuat speaker notes.", "Buka PPT asli dan baca notes untuk slide itu.", "Hepar"],
   ["Organ terberat", "Hepar disebut organ terberat di tubuh.", "Bila kulit dihitung sebagai organ, kulit lebih berat; hepar adalah organ dalam/kelenjar terberat.", "Perhatikan kata dalam soal.", "Hepar"]
 ];
 
 const SKIPPED = [
-  ["Lobus superfisial dan profundus glandula submandibularis (dibagi m. mylohyoideus)", "6–7"],
-  ["Lapisan hepar dan refleksi area nuda (speaker notes)", "12"],
+  ["Lapisan hepar: outer serous layer, capsula Glisson, ruang subkapsular, refleksi area nuda (speaker notes)", "12"],
   ["Posisi dalam trias porta (choledochus anterolateral, a. hepatica anteromedial, v. porta posterior)", "22"],
-  ["Proyeksi fundus vesica fellea pada dinding abdomen", "24"],
-  ["Trigonum cystohepaticum (Calot), nice to know", "26"],
-  ["Pankreas intra/retroperitoneal", "28"],
-  ["Ductus pancreaticus accessorius (Santorini), papilla minor, sphincter Oddi", "29–32"],
-  ["Hubungan pankreas dengan pembuluh dan organ sekitar", "33"],
-  ["Annular pancreas (clinical pearl)", "34"],
-  ["Lig. gastrosplenicum dan splenorenale", "36"],
-  ["Hubungan lien dengan organ sekitar; lien intraperitoneal", "37"]
+  ["Proyeksi fundus vesica fellea: antara costa IX dan tepi lateral m. rectus abdominis", "24"],
+  ["Trigonum cystohepaticum (Calot), nice to know: dibatasi margo inferior hepatis, ductus cysticus, ductus hepaticus communis; landmark mencari a. cystica", "26"],
+  ["Pankreas: cauda intraperitoneal; corpus, collum, caput retroperitoneal", "28"],
+  ["Muara saluran: ampulla Vater dan ductus pancreaticus major (Wirsung) ke papilla duodeni major; ductus pancreaticus accessorius (Santorini) ke papilla minor. Sphincter Oddi: sphincter ductus pancreaticus, ductus choledochi, dan ampullae Vateri", "29–32"],
+  ["Hubungan pankreas: a. dan v. lienalis melewati bagian atas; v. mesenterica superior + v. lienalis = v. porta (di belakang collum); corpus menyentuh aorta, a. mesenterica superior, a. dan v. renalis, ren dan gl. suprarenalis sinistra", "33"],
+  ["Annular pancreas (clinical pearl): ventral bud gagal berputar sehingga cincin pankreas melingkari duodenum pars descendens dan menyempitkannya", "34"],
+  ["Hubungan lien: lien intraperitoneal; medial gaster, posterior ren sinistra, inferior flexura coli sinistra", "37"]
 ];
 
 return {
