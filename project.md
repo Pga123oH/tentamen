@@ -69,7 +69,8 @@ Pakai ulang, jangan membuat padanan baru.
 
 ## Gerak
 
-- Satu kurva: `--ease` (`cubic-bezier(.22, 1, .36, 1)`). Satu animasi masuk: `@keyframes enter` (naik sedikit dan memudar masuk, 200 sampai 240ms).
+- Kurva umum: `--ease` (`cubic-bezier(.22, 1, .36, 1)`). Satu animasi masuk: `@keyframes enter` (naik sedikit dan memudar masuk, 200 sampai 240ms).
+- Kartu yang berpindah memakai `--ease-in-out` (`cubic-bezier(.45, 0, .2, 1)`), 220 sampai 320ms, supaya geraknya mulai pelan dan berhenti halus. "Sudah kuasai" menggeser kartu ke kanan; "masih ragu" dan tombol maju ke kiri; kartu berikutnya naik dari tumpukan. Mundur: kartu turun ke tumpukan dan kartu sebelumnya masuk dari kiri.
 - Gerak hanya untuk memberi tahu apa yang berubah, misalnya kartu baru atau jawaban yang muncul. Tidak ada getar, denyut, atau animasi yang berulang.
 - `prefers-reduced-motion` mematikan semuanya.
 
