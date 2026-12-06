@@ -109,16 +109,20 @@ function highlight(text) {
   return safe.replace(new RegExp(q, "gi"), m => `<mark>${m}</mark>`);
 }
 
+// Does a structure pass the current search and filter? The card mode (flashcards.js) shares this.
+function matches(g, [n, st, d]) {
+  const id = g.id + "|" + n;
+  if (filter === "sisa" && done.has(id)) return false;
+  if (!["semua", "sisa"].includes(filter) && st !== filter) return false;
+  const q = norm(query);
+  return !q || norm(n + " " + d).includes(q);
+}
+
 function renderGroups() {
   const q = norm(query);
   let shown = 0;
   $("#groups").innerHTML = GROUPS.map(g => {
-    const rows = g.items.filter(([n, st, d]) => {
-      const id = g.id + "|" + n;
-      if (filter === "sisa" && done.has(id)) return false;
-      if (!["semua", "sisa"].includes(filter) && st !== filter) return false;
-      return !q || norm(n + " " + d).includes(q);
-    });
+    const rows = g.items.filter(item => matches(g, item));
     if (!rows.length) return "";
     shown += rows.length;
     const groupDone = g.items.filter(i => done.has(g.id + "|" + i[0])).length;
@@ -152,6 +156,7 @@ function renderGroups() {
   $("#empty").hidden = shown > 0;
   updateToggleAll();
   updateProgress();
+  window.Flash?.update(); // rebuild the deck when the card mode is open
 }
 
 function updateProgress() {

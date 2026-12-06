@@ -97,6 +97,15 @@
           <p class="sec-lede">Status berlaku untuk preparat yang dipakai saat praktikum. Centang struktur yang sudah kamu kuasai; centangnya tersimpan di perangkatmu sendiri.</p>
         </div>
 
+        <div class="view-switch" id="view-switch" role="group" aria-label="Cara belajar">
+          <button type="button" data-view="daftar" aria-pressed="true">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h.01M3 18h.01M3 6h.01M8 12h13M8 18h13M8 6h13"/></svg>Daftar
+          </button>
+          <button type="button" data-view="kartu" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>Kartu
+          </button>
+        </div>
+
         <div class="tools" role="search">
           <label class="search">
             <span class="sr">Cari struktur</span>
@@ -118,6 +127,7 @@
           <p id="progress-text"></p>
         </div>
 
+        <div id="view-list">
         <div class="list-actions">
           <details class="legend">
             <summary>Arti status</summary>
@@ -133,6 +143,27 @@
 
         <div id="groups"></div>
         <p id="empty" class="empty" hidden>Tidak ada struktur yang cocok. Coba kata lain atau ganti filter.</p>
+        </div>
+
+        <div id="view-deck" class="deck" hidden>
+          <div class="deck-bar">
+            <button type="button" id="deck-prev" class="icon-btn" aria-label="Kartu sebelumnya">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <p class="deck-count" id="deck-count" aria-live="polite"></p>
+            <button type="button" id="deck-next" class="icon-btn" aria-label="Kartu berikutnya">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button type="button" id="deck-shuffle" class="text-btn" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22M18 2l4 4-4 4M2 6h1.9c1.5 0 2.9.9 3.6 2.2M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8M18 14l4 4-4 4"/></svg>Acak
+            </button>
+          </div>
+          <div class="card-stage" id="card-stage">
+            <article class="fcard" id="fcard" aria-live="polite"></article>
+          </div>
+          <div class="deck-actions" id="deck-actions"></div>
+          <p class="empty" id="deck-empty" hidden>Tidak ada kartu yang cocok. Coba kata lain atau ganti filter.</p>
+        </div>
       </section>
 
       <section id="kata-asisten" class="sec" hidden>
@@ -184,5 +215,6 @@
   <script src="data/sesi2.js"></script>
   <script src="data/sesi3.js"></script>
   <script src="app.js"></script>
+  <script src="flashcards.js"></script>
 </body>
 </html>

@@ -8,6 +8,8 @@ Bukan kunci resmi.
 
 - `data/sesi1.js`, `data/sesi2.js`, `data/sesi3.js`: isi tiap sesi. Koreksi isi di sini.
 - `app.js`: logika halaman (pilih sesi, tab bagian, mode gelap, pencarian, filter, centang).
+- `flashcards.js`: mode kartu di bagian Struktur (Daftar | Kartu). Tipe kartu lain didaftarkan di `CARD_TYPES`.
+- `project.md`: selera desain situs ini, untuk disalin ke bagian lain.
 - `style.css`: tampilan terang dan gelap.
 - Link langsung ke sesi tertentu: `?sesi=1`, `?sesi=2`, `?sesi=3`.
 - Link langsung ke bagian tertentu: tambahkan `#struktur`, `#kata-asisten`, `#klinis`, `#cek`, atau `#tidak-dibahas`.
