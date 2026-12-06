@@ -19,6 +19,26 @@
   const scopeBtn = $("#deck-occ-scope");
 
   const ICON_CHECK = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  const ICON_EXPAND = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+  const ICON_CLOSE = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+
+  function occStageHTML(c, isRevealed) {
+    const ex = c.extra || {};
+    const masks = ex.masks || [];
+    const targetIdx = typeof ex.target === "number" ? ex.target : 0;
+    const boxes = masks.map((m, idx) => {
+      const b = m.box || m;
+      const isPerm = Boolean(m.permanent) || String(m.label || "").trim().toLowerCase() === "table";
+      const isTarget = !isPerm && idx === targetIdx;
+      const cls = isPerm ? "occ-mask perm" : isTarget ? ("occ-mask target" + (isRevealed ? " revealed" : "")) : "occ-mask other";
+      return `<div class="${cls}" data-idx="${idx}" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%"></div>`;
+    }).join("");
+    return `
+      <div class="occ-stage">
+        <img src="${esc(ex.image || "")}" alt="${esc(c.group || c.name)}" loading="eager">
+        ${boxes}
+      </div>`;
+  }
 
   /* ---------- tipe kartu ----------
      Satu tipe = dua fungsi yang mengembalikan HTML: front(card) untuk sisi pertanyaan dan
@@ -33,22 +53,10 @@
     },
     occlusion: {
       front(c) {
-        const ex = c.extra || {};
-        const masks = ex.masks || [];
-        const targetIdx = typeof ex.target === "number" ? ex.target : 0;
-        const boxes = masks.map((m, idx) => {
-          const b = m.box || m;
-          const isPerm = Boolean(m.permanent) || String(m.label || "").trim().toLowerCase() === "table";
-          const isTarget = !isPerm && idx === targetIdx;
-          const cls = isPerm ? "occ-mask perm" : isTarget ? "occ-mask target" : "occ-mask other";
-          return `<div class="${cls}" data-idx="${idx}" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%"></div>`;
-        }).join("");
         return `
           <div class="occ-viewer">
-            <div class="occ-stage">
-              <img src="${esc(ex.image || "")}" alt="${esc(c.group || c.name)}" loading="eager">
-              ${boxes}
-            </div>
+            ${occStageHTML(c, revealed)}
+            <button type="button" class="icon-btn occ-fs-btn" data-occ-fs aria-label="Perbesar gambar">${ICON_EXPAND}</button>
           </div>`;
       },
       back(c) {
@@ -63,8 +71,13 @@
           </div>`;
       },
       mount(root, c, isRevealed) {
-        const target = root.querySelector(".occ-mask.target");
-        if (target && isRevealed) target.classList.add("revealed");
+        const fsBtn = root.querySelector("[data-occ-fs]");
+        if (fsBtn) {
+          fsBtn.addEventListener("click", e => {
+            e.stopPropagation();
+            openLightbox();
+          });
+        }
         const toggleBtn = root.querySelector("[data-occ-toggle]");
         const others = root.querySelectorAll(".occ-mask.other");
         let othersOpen = false;
@@ -74,6 +87,14 @@
           if (toggleBtn) {
             toggleBtn.setAttribute("aria-pressed", open);
             toggleBtn.textContent = open ? "Tutup penutup lain" : "Buka penutup lain";
+          }
+          if (lbOpen) {
+            lb.querySelectorAll(".occ-mask.other").forEach(el => el.classList.toggle("peek", open));
+            const lbToggle = lb.querySelector("[data-occ-toggle]");
+            if (lbToggle) {
+              lbToggle.setAttribute("aria-pressed", open);
+              lbToggle.textContent = open ? "Tutup penutup lain" : "Buka penutup lain";
+            }
           }
         };
         if (toggleBtn) {
@@ -263,7 +284,91 @@
     actions.innerHTML = actionsHTML(finished);
     actions.dataset.n = actions.children.length;
     if (hadFocus) actions.querySelector("button")?.focus();
+    if (lbOpen) renderLightbox();
   }
+
+  /* ---------- layar penuh gambar oklusi ---------- */
+  const lb = document.createElement("div");
+  lb.className = "occ-lightbox";
+  lb.hidden = true;
+  lb.setAttribute("role", "dialog");
+  lb.setAttribute("aria-modal", "true");
+  lb.setAttribute("aria-label", "Gambar layar penuh");
+  document.body.appendChild(lb);
+  let lbOpen = false;
+
+  function openLightbox() {
+    const c = deck[i];
+    if (!c || c.type !== "occlusion") return;
+    lbOpen = true;
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    renderLightbox();
+    lb.querySelector("[data-lb-close]")?.focus();
+  }
+
+  function closeLightbox() {
+    if (!lbOpen) return;
+    lbOpen = false;
+    lb.hidden = true;
+    document.body.style.overflow = "";
+    cardEl.querySelector("[data-occ-fs]")?.focus();
+  }
+
+  function renderLightbox() {
+    const c = deck[i];
+    if (!c || c.type !== "occlusion" || view !== "kartu" || section.hidden) {
+      closeLightbox();
+      return;
+    }
+    const ex = c.extra || {};
+    const masks = ex.masks || [];
+    const targetIdx = typeof ex.target === "number" ? ex.target : 0;
+    const hasOthers = masks.some((m, idx) => idx !== targetIdx && !m.permanent && String(m.label || "").trim().toLowerCase() !== "table");
+    lb.dataset.state = revealed ? "back" : "front";
+    lb.innerHTML = `
+      <div class="occ-lb-bar">
+        <span class="fcard-group">${esc(c.group)}${c.slide ? ` · Slide ${esc(c.slide)}` : ""}</span>
+        <span class="occ-lb-meta">
+          <span class="deck-count">${i + 1}/${deck.length}</span>
+          <button type="button" class="icon-btn" data-lb-close aria-label="Tutup layar penuh">${ICON_CLOSE}</button>
+        </span>
+      </div>
+      <div class="occ-lb-body">${occStageHTML(c, revealed)}</div>
+      <div class="occ-lb-foot">
+        ${revealed ? `
+          <div class="fcard-back-row">
+            <p class="fcard-text">${esc(c.text || c.name)}</p>
+            ${hasOthers ? `<button type="button" class="text-btn" data-occ-toggle aria-pressed="false">Buka penutup lain</button>` : ""}
+          </div>
+          <div class="deck-actions" data-n="2">
+            <button type="button" class="btn" data-act="ragu">Masih ragu</button>
+            <button type="button" class="btn primary" data-act="kuasai">Sudah kuasai</button>
+          </div>`
+          : `<div class="deck-actions" data-n="1"><button type="button" class="btn primary" data-act="show">Tampilkan jawaban</button></div>`}
+      </div>`;
+    lb.querySelector("[data-lb-close]")?.addEventListener("click", closeLightbox);
+    lb.querySelector("[data-occ-toggle]")?.addEventListener("click", e => {
+      e.stopPropagation();
+      if (cardEl._toggleOthers) cardEl._toggleOthers();
+    });
+    if (revealed) {
+      lb.querySelectorAll(".occ-mask.other").forEach(el => {
+        el.addEventListener("click", e => {
+          e.stopPropagation();
+          el.classList.toggle("peek");
+        });
+      });
+    }
+  }
+
+  lb.addEventListener("click", e => {
+    const act = e.target.closest("[data-act]")?.dataset.act;
+    if (act === "show") { reveal(); return; }
+    if (act === "kuasai" || act === "ragu") { answer(act); return; }
+    if (e.target === lb || e.target.classList.contains("occ-lb-body")) { closeLightbox(); return; }
+    if (!revealed && e.target.closest(".occ-stage")) reveal();
+  });
 
   /* ---------- aksi ---------- */
   function reveal() {
@@ -330,6 +435,7 @@
   });
 
   document.addEventListener("keydown", e => {
+    if (lbOpen && e.key === "Escape") { e.preventDefault(); closeLightbox(); return; }
     if (view !== "kartu" || section.hidden || deck.length === 0) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.target.closest?.("input, textarea, select, button, a, summary, [contenteditable]")) return;
@@ -340,11 +446,16 @@
     else if (revealed && e.key === "1") answer("ragu");
     else if (revealed && e.key === "2") answer("kuasai");
     else if (revealed && (e.key === "g" || e.key === "G") && cardEl._toggleOthers) cardEl._toggleOthers();
+    else if ((e.key === "f" || e.key === "F") && !finished) {
+      if (lbOpen) closeLightbox();
+      else openLightbox();
+    }
   });
 
   /* ---------- daftar atau kartu ---------- */
   function setView(next) {
     if (next === view) return;
+    closeLightbox();
     view = next;
     section.dataset.view = next;
     document.querySelectorAll("#view-switch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === next));
