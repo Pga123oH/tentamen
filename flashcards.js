@@ -14,6 +14,9 @@
   const nextBtn = $("#deck-next");
   const shuffleBtn = $("#deck-shuffle");
   const emptyEl = $("#deck-empty");
+  const sourceWrap = $("#deck-source");
+  const modeSwitch = $("#deck-mode");
+  const scopeBtn = $("#deck-occ-scope");
 
   const ICON_CHECK = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 
@@ -27,21 +30,125 @@
     basic: {
       front: c => `<h3 class="fcard-q">${esc(c.name)}</h3>`,
       back: c => `<p class="fcard-text">${esc(c.text)}</p>`
+    },
+    occlusion: {
+      front(c) {
+        const ex = c.extra || {};
+        const masks = ex.masks || [];
+        const targetIdx = typeof ex.target === "number" ? ex.target : 0;
+        const boxes = masks.map((m, idx) => {
+          const b = m.box || m;
+          const isPerm = Boolean(m.permanent) || String(m.label || "").trim().toLowerCase() === "table";
+          const isTarget = !isPerm && idx === targetIdx;
+          const cls = isPerm ? "occ-mask perm" : isTarget ? "occ-mask target" : "occ-mask other";
+          return `<div class="${cls}" data-idx="${idx}" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%"></div>`;
+        }).join("");
+        return `
+          <div class="occ-viewer">
+            <div class="occ-stage">
+              <img src="${esc(ex.image || "")}" alt="${esc(c.group || c.name)}" loading="eager">
+              ${boxes}
+            </div>
+          </div>`;
+      },
+      back(c) {
+        const ex = c.extra || {};
+        const masks = ex.masks || [];
+        const targetIdx = typeof ex.target === "number" ? ex.target : 0;
+        const hasOthers = masks.some((m, idx) => idx !== targetIdx && !m.permanent && String(m.label || "").trim().toLowerCase() !== "table");
+        return `
+          <div class="fcard-back-row">
+            <p class="fcard-text">${esc(c.text || c.name)}</p>
+            ${hasOthers ? `<button type="button" class="text-btn" data-occ-toggle aria-pressed="false">Buka penutup lain</button>` : ""}
+          </div>`;
+      },
+      mount(root, c, isRevealed) {
+        const target = root.querySelector(".occ-mask.target");
+        if (target && isRevealed) target.classList.add("revealed");
+        const toggleBtn = root.querySelector("[data-occ-toggle]");
+        const others = root.querySelectorAll(".occ-mask.other");
+        let othersOpen = false;
+        const setOthers = open => {
+          othersOpen = open;
+          others.forEach(el => el.classList.toggle("peek", open));
+          if (toggleBtn) {
+            toggleBtn.setAttribute("aria-pressed", open);
+            toggleBtn.textContent = open ? "Tutup penutup lain" : "Buka penutup lain";
+          }
+        };
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", e => {
+            e.stopPropagation();
+            setOthers(!othersOpen);
+          });
+        }
+        if (isRevealed) {
+          others.forEach(el => {
+            el.addEventListener("click", e => {
+              e.stopPropagation();
+              el.classList.toggle("peek");
+            });
+          });
+        }
+        root._toggleOthers = () => { if (isRevealed && others.length) setOthers(!othersOpen); };
+      }
     }
-    // SLOT: oklusi gambar (type: "occlusion") dikerjakan terpisah, belum ada.
     // SLOT: isian kosong (type: "cloze") dikerjakan terpisah, belum ada.
   };
 
   /* ---------- keadaan ---------- */
   let view = "daftar";
-  let pool = [];      // kartu yang sedang dipelajari, urutan asli
-  let deck = [];      // pool dalam urutan yang dipakai (acak atau asli)
-  let i = 0;          // kartu yang sedang tampil; i === deck.length berarti dek selesai
+  let deckMode = "teks"; // "teks" | "gambar"
+  let occAll = false;    // false = hanya mentioned: true; true = semua label (kecuali table)
+  let pool = [];         // kartu yang sedang dipelajari, urutan asli
+  let deck = [];         // pool dalam urutan yang dipakai (acak atau asli)
+  let i = 0;             // kartu yang sedang tampil; i === deck.length berarti dek selesai
   let revealed = false;
   let shuffled = false;
   let run = { kuasai: 0, ragu: [] };
 
+  function sessionOcclusion() {
+    return (window.OCCLUSION && S && window.OCCLUSION[S.id]) || [];
+  }
+
+  function syncSourceUI() {
+    const hasOcc = sessionOcclusion().length > 0;
+    sourceWrap.hidden = !hasOcc;
+    if (!hasOcc && deckMode === "gambar") deckMode = "teks";
+    modeSwitch.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === deckMode));
+    scopeBtn.hidden = !hasOcc || deckMode !== "gambar";
+    scopeBtn.setAttribute("aria-pressed", occAll);
+  }
+
   function buildPool() {
+    syncSourceUI();
+    if (deckMode === "gambar") {
+      const slides = sessionOcclusion();
+      const q = norm(query);
+      const cards = [];
+      slides.forEach((sl, sIdx) => {
+        (sl.masks || []).forEach((m, mIdx) => {
+          const isPerm = Boolean(m.permanent) || String(m.label || "").trim().toLowerCase() === "table";
+          if (isPerm) return;
+          if (!occAll && !m.mentioned) return;
+          const id = `occ|${sIdx}|${mIdx}`;
+          if (filter === "sisa" && done.has(id)) return;
+          if (q && !norm((m.label || "") + " " + (sl.title || "")).includes(q)) return;
+          cards.push({
+            id,
+            type: "occlusion",
+            group: sl.title || `Slide ${sl.slide || sIdx + 1}`,
+            name: m.label || "Struktur",
+            status: m.mentioned ? "terlihat" : "tidak",
+            text: m.label || "",
+            slide: sl.slide || "",
+            time: "",
+            extra: { type: "occlusion", image: sl.image, masks: sl.masks, target: mIdx }
+          });
+        });
+      });
+      return cards;
+    }
     const cards = [];
     GROUPS.forEach(g => g.items.forEach(item => {
       if (!matches(g, item)) return;
@@ -72,18 +179,27 @@
   }
 
   /* ---------- menggambar ---------- */
+  function cardMeta(c) {
+    if (!c.slide && !c.time) return "";
+    if (!c.time) return `<div class="meta"><span>Slide ${esc(c.slide)}</span></div>`;
+    return meta(c.slide, c.time);
+  }
+
   function cardHTML(c) {
     const T = CARD_TYPES[c.type] || CARD_TYPES.basic;
+    const pillLabel = c.type === "occlusion"
+      ? (c.status === "terlihat" ? "Disebut" : "Tambahan")
+      : STATUS[c.status];
     return `
       <div class="fcard-top">
         <span class="fcard-group">${esc(c.group)}</span>
         <span class="fcard-flags">
           ${done.has(c.id) ? `<span class="fcard-done">${ICON_CHECK}Dikuasai</span>` : ""}
-          <span class="pill ${c.status}">${STATUS[c.status]}</span>
+          <span class="pill ${c.status}">${pillLabel}</span>
         </span>
       </div>
       <div class="fcard-front">${T.front(c)}</div>
-      <div class="fcard-back"${revealed ? "" : " hidden"}>${T.back(c)}${meta(c.slide, c.time)}</div>`;
+      <div class="fcard-back"${revealed ? "" : " hidden"}>${T.back(c)}${cardMeta(c)}</div>`;
   }
 
   function doneHTML() {
@@ -91,7 +207,7 @@
     return `
       <div class="deck-done">
         <h3>Dek selesai</h3>
-        <p>Jawabanmu sudah masuk ke centang di daftar</p>
+        <p>${deckMode === "gambar" ? "Progres kartu gambar tersimpan di perangkatmu" : "Jawabanmu sudah masuk ke centang di daftar"}</p>
         <div class="figures">
           <div class="figure"><b>${n}</b><span>Kartu</span></div>
           <div class="figure"><b>${run.kuasai}</b><span>Dikuasai</span></div>
@@ -187,9 +303,22 @@
   });
 
   // Tap the card itself to reveal the answer.
-  cardEl.addEventListener("click", () => {
+  cardEl.addEventListener("click", e => {
+    if (e.target.closest("button")) return;
     if (window.getSelection && String(window.getSelection())) return; // user is selecting text
     reveal();
+  });
+
+  modeSwitch.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b || b.dataset.mode === deckMode) return;
+    deckMode = b.dataset.mode;
+    start(buildPool());
+  });
+
+  scopeBtn.addEventListener("click", () => {
+    occAll = !occAll;
+    start(buildPool());
   });
 
   prevBtn.addEventListener("click", () => go(-1));
@@ -210,6 +339,7 @@
     else if (e.key === "ArrowLeft") go(-1);
     else if (revealed && e.key === "1") answer("ragu");
     else if (revealed && e.key === "2") answer("kuasai");
+    else if (revealed && (e.key === "g" || e.key === "G") && cardEl._toggleOthers) cardEl._toggleOthers();
   });
 
   /* ---------- daftar atau kartu ---------- */
