@@ -416,7 +416,57 @@
       : `<button type="button" class="btn primary" data-act="show">Tampilkan jawaban</button>`;
   }
 
-  function paint({ enter = false, reveal = false } = {}) {
+  /* ---------- gerak antarkartu ----------
+     Sudah kuasai: kartu lama bergeser ke kanan. Masih ragu dan tombol maju: ke kiri.
+     Kartu berikutnya lalu naik dari tumpukan.
+     Mundur: kartu sekarang turun ke tumpukan, kartu sebelumnya masuk lagi dari kiri.
+     Hanya transform dan opacity (dikerjakan GPU), satu salinan kartu yang langsung dibuang. */
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const EASE = "cubic-bezier(.22, 1, .36, 1)";       // --ease: umpan balik kecil
+  const EASE_IN_OUT = "cubic-bezier(.45, 0, .2, 1)"; // --ease-in-out: kartu yang berpindah
+  const SINK = "translateY(12px) scale(.97)";
+  const SLIDE = { left: "translateX(-56px)", right: "translateX(56px)" };
+  let ghost = null;
+
+  function leave(dir, exit = "left") {
+    if (ghost) { ghost.remove(); ghost = null; }
+    if (reduceMotion.matches || stage.hidden || !cardEl.firstElementChild) return;
+    const g = cardEl.cloneNode(true);
+    g.removeAttribute("id");
+    g.classList.remove("enter");
+    g.classList.add("fcard-ghost");
+    if (dir < 0) g.classList.add("under");
+    g.setAttribute("aria-hidden", "true");
+    g.inert = true;
+    g.style.cssText = `top:${cardEl.offsetTop}px;left:${cardEl.offsetLeft}px;width:${cardEl.offsetWidth}px;height:${cardEl.offsetHeight}px`;
+    stage.appendChild(g);
+    ghost = g;
+    const anim = g.animate(
+      [{ transform: "none", opacity: 1 }, { transform: dir > 0 ? SLIDE[exit] : SINK, opacity: 0 }],
+      { duration: dir > 0 ? 260 : 220, easing: EASE_IN_OUT, fill: "forwards" }
+    );
+    anim.onfinish = anim.oncancel = () => { g.remove(); if (ghost === g) ghost = null; };
+  }
+
+  function arrive(dir) {
+    cardEl.getAnimations().forEach(a => a.cancel());
+    if (reduceMotion.matches) return;
+    cardEl.animate(
+      [{ transform: dir > 0 ? SINK : SLIDE.left, opacity: 0 }, { transform: "none", opacity: 1 }],
+      { duration: 320, delay: dir > 0 ? 60 : 0, easing: EASE_IN_OUT, fill: "backwards" }
+    );
+  }
+
+  // Penutup gambar digambar ulang sudah terbuka; mulai lagi dari tertutup supaya transisinya terlihat.
+  function fadeTargetMask(root) {
+    const m = root && root.querySelector(".occ-mask.target.revealed");
+    if (!m || reduceMotion.matches) return;
+    m.classList.remove("revealed");
+    void m.offsetWidth;
+    m.classList.add("revealed");
+  }
+
+  function paint({ enter = false, reveal = false, dir = 0, exit = "left" } = {}) {
     const n = deck.length;
     const finished = n > 0 && i >= n;
     const empty = n === 0;
@@ -425,6 +475,7 @@
     stage.hidden = empty;
     actions.hidden = empty;
     if (empty) return;
+    if (dir) leave(dir, exit);
 
     const hadFocus = actions.contains(document.activeElement);
     countEl.textContent = `${Math.min(i + 1, n)}/${n}`;
@@ -442,18 +493,35 @@
       cardEl.innerHTML = cardHTML(c);
       const T = CARD_TYPES[c.type] || CARD_TYPES.basic;
       if (T.mount) T.mount(cardEl, c, revealed);
-      if (reveal) $(".fcard-back", cardEl).classList.add("reveal");
+      if (reveal) {
+        $(".fcard-back", cardEl).classList.add("reveal");
+        fadeTargetMask(cardEl);
+      }
     }
-    if (enter) {
+    if (dir) {
+      cardEl.classList.remove("enter");
+      arrive(dir);
+    } else if (enter) {
       cardEl.classList.remove("enter");
       void cardEl.offsetWidth; // restart the entrance
       cardEl.classList.add("enter");
     }
 
-    actions.innerHTML = actionsHTML(finished);
-    actions.dataset.n = actions.children.length;
-    if (hadFocus) actions.querySelector("button")?.focus();
-    if (lbOpen) renderLightbox();
+    const html = actionsHTML(finished);
+    if (html !== actions._html) {
+      actions._html = html;
+      actions.innerHTML = html;
+      actions.dataset.n = actions.children.length;
+      // Hanya tombolnya yang memudar: di ponsel wadahnya menempel dengan latar sendiri.
+      if (!reduceMotion.matches) {
+        [...actions.children].forEach(b => b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: EASE }));
+      }
+      if (hadFocus) actions.querySelector("button")?.focus();
+    }
+    if (lbOpen) {
+      renderLightbox();
+      if (reveal) fadeTargetMask(lb);
+    }
   }
 
   /* ---------- layar penuh gambar oklusi ---------- */
@@ -558,7 +626,7 @@
     updateProgress();
     i++;
     revealed = false;
-    paint({ enter: true });
+    paint({ dir: 1, exit: kind === "kuasai" ? "right" : "left" });
   }
 
   function go(step) {
@@ -566,7 +634,7 @@
     if (next < 0 || next > deck.length) return;
     i = next;
     revealed = false;
-    paint({ enter: true });
+    paint({ dir: step });
   }
 
   actions.addEventListener("click", e => {

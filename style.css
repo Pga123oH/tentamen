@@ -31,6 +31,7 @@
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.45, 0, .2, 1); /* kartu yang berpindah; nilai yang sama ada di flashcards.js */
   --tabbar: 64px;
 }
 
@@ -425,17 +426,22 @@ main { min-width: 0; min-height: 70vh; }
 
 .card-stage { position: relative; isolation: isolate; padding-bottom: 12px; }
 .card-stage::before, .card-stage::after {
-  content: ""; position: absolute; top: 16px; display: none;
+  content: ""; position: absolute; top: 16px; opacity: 0; transform: translateY(-6px);
   background: var(--card); border: 1px solid var(--rule); border-radius: 16px;
+  transition: opacity .24s var(--ease), transform .24s var(--ease);
 }
 .card-stage::before { left: 16px; right: 16px; bottom: 0; z-index: -2; }
 .card-stage::after { left: 8px; right: 8px; bottom: 6px; z-index: -1; }
-.card-stage[data-left="1"]::after, .card-stage[data-left="2"]::after, .card-stage[data-left="2"]::before { display: block; }
+.card-stage[data-left="1"]::after, .card-stage[data-left="2"]::after, .card-stage[data-left="2"]::before { opacity: 1; transform: none; }
 
 .fcard {
+  position: relative; z-index: 1;
   display: flex; flex-direction: column; min-height: 240px; padding: 24px;
   background: var(--card); border: 1px solid var(--rule); border-radius: 16px;
 }
+/* Salinan kartu yang sedang pergi saat pindah kartu; dihapus begitu geraknya selesai. */
+.fcard.fcard-ghost { position: absolute; z-index: 2; margin: 0; box-sizing: border-box; pointer-events: none; }
+.fcard.fcard-ghost.under { z-index: 0; }
 :root[data-theme="light"] .fcard { box-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 8px 24px rgba(0, 0, 0, .06); }
 .fcard.enter { animation: enter .24s var(--ease); }
 .fcard-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
@@ -471,7 +477,8 @@ main { min-width: 0; min-height: 70vh; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fcard.enter, .fcard-back.reveal { animation: none; }
-  .btn, .occ-mask { transition: none; }
+  .btn, .occ-mask, .card-stage::before, .card-stage::after { transition: none; }
+  .fcard-ghost { display: none; }
 }
 @media print {
   .view-switch, #view-deck { display: none !important; }
