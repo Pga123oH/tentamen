@@ -150,7 +150,7 @@ const CHECKS = [
   ["Isi \"notes\" di slide 3, 4, 9, 11, 12, 14", "Asisten tidak membahasnya lisan, tetapi slide ditandai \"baca notes\".", "Teks PPT yang dipakai tidak memuat speaker notes.", "Buka PPT asli dan baca bagian notes untuk slide-slide itu.", "—"],
   ["Fungsi m. palatoglossus", "Tidak dibahas rinci.", "Slide 21: mengangkat bagian posterior lidah. Slide 28: elevasi lingua posterior dan depresi palatum.", "Hafalkan \"elevasi lidah posterior\"; \"depresi palatum\" hanya di slide 28.", "20:00"],
   ["Fungsi otot intrinsik lidah", "Transversus dianggap tidak keluar.", "Teks slide 29: longitudinalis superior elevasi apex dan memendekkan; inferior menyempitkan dan memanjangkan; verticalis meluruskan dan memendekkan; transversus depresi apex dan melebarkan.", "Sebagian fungsi tampak bergeser dari buku teks (transversus umumnya menyempitkan dan memanjangkan). Teks ini hasil ekstraksi, jadi lihat langsung slide 29 sebelum menghafal.", "37:30"],
-  ["Lokasi peritoneal pars duodeni", "Tidak dibahas di rekaman.", "Slide 56: superior dan ascendens intraperitoneal; descendens dan horizontalis retroperitoneal.", "Buku teks umumnya menyebut pars ascendens retroperitoneal. Untuk tentamen pakai PPT, tapi cek slide aslinya.", "01:05"]
+  ["Lokasi peritoneal pars duodeni", "Tidak dibahas di rekaman.", "Slide 56: superior dan ascendens intraperitoneal; descendens dan horizontalis retroperitoneal. Slide 33 PPT Sesi 2: pars ascendens retroperitoneal, pars superior hanya 2 cm proksimal yang intraperitoneal.", "PPT Sesi 1 dan Sesi 2 saling berbeda. Versi Sesi 2 sejalan dengan buku teks, jadi pakai itu dan tanyakan bila ada soal.", "01:05"]
 ];
 
 const SKIPPED = [
