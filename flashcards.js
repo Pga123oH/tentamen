@@ -17,6 +17,7 @@
   const sourceWrap = $("#deck-source");
   const modeSwitch = $("#deck-mode");
   const scopeBtn = $("#deck-occ-scope");
+  const topicsEl = $("#deck-topics");
 
   const ICON_CHECK = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
   const ICON_EXPAND = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
@@ -220,11 +221,13 @@
 
   /* ---------- keadaan ---------- */
   let view = "daftar";
-  let deckMode = "teks"; // "teks" | "gambar"
-  let occAll = false;    // false = hanya mentioned: true; true = semua label (kecuali table)
-  let pool = [];         // kartu yang sedang dipelajari, urutan asli
-  let deck = [];         // pool dalam urutan yang dipakai (acak atau asli)
-  let i = 0;             // kartu yang sedang tampil; i === deck.length berarti dek selesai
+  let deckMode = "teks";    // "teks" | "gambar"
+  let occAll = false;       // false = hanya mentioned: true; true = semua label (kecuali table)
+  let topicFilter = "semua";
+  let lastSessionId = null;
+  let pool = [];            // kartu yang sedang dipelajari, urutan asli
+  let deck = [];            // pool dalam urutan yang dipakai (acak atau asli)
+  let i = 0;                // kartu yang sedang tampil; i === deck.length berarti dek selesai
   let revealed = false;
   let shuffled = false;
   let run = { kuasai: 0, ragu: [] };
@@ -233,7 +236,39 @@
     return (window.OCCLUSION && S && window.OCCLUSION[S.id]) || [];
   }
 
+  function parseSlideRanges(slStr) {
+    const out = [];
+    const re = /(\d+)\s*[–-]\s*(\d+)|(\d+)/g;
+    let m;
+    while ((m = re.exec(String(slStr || "")))) {
+      if (m[1]) out.push([Number(m[1]), Number(m[2])]);
+      else { const v = Number(m[3]); out.push([v, v]); }
+    }
+    return out;
+  }
+
+  function slideTopic(sl) {
+    const num = Number(sl.slide);
+    if (Number.isFinite(num) && num > 0) {
+      let best = null, bestDist = Infinity;
+      for (const g of GROUPS) {
+        for (const [a, b] of parseSlideRanges(g.sl)) {
+          if (num >= a && num <= b) return { id: g.id, label: g.t };
+          const d = num < a ? a - num : num - b;
+          if (d < bestDist) { bestDist = d; best = g; }
+        }
+      }
+      if (best && bestDist <= 3) return { id: best.id, label: best.t };
+    }
+    if (/lymph/i.test(sl.title || "")) return { id: "limfatik", label: "Limfatik" };
+    return { id: "lainnya", label: "Lainnya" };
+  }
+
   function syncSourceUI() {
+    if (S && S.id !== lastSessionId) {
+      lastSessionId = S.id;
+      topicFilter = "semua";
+    }
     const hasOcc = sessionOcclusion().length > 0;
     sourceWrap.hidden = !hasOcc;
     if (!hasOcc && deckMode === "gambar") deckMode = "teks";
@@ -242,23 +277,54 @@
     scopeBtn.setAttribute("aria-pressed", occAll);
   }
 
+  function renderTopics(allCards) {
+    const counts = new Map();
+    const labels = new Map();
+    GROUPS.forEach(g => labels.set(g.id, g.t));
+    allCards.forEach(c => {
+      counts.set(c.topicId, (counts.get(c.topicId) || 0) + 1);
+      if (!labels.has(c.topicId)) labels.set(c.topicId, c.topicLabel);
+    });
+    const order = [
+      ...GROUPS.map(g => g.id).filter(id => counts.has(id)),
+      ...[...counts.keys()].filter(id => !GROUPS.some(g => g.id === id))
+    ];
+    if (order.length <= 1) {
+      topicsEl.hidden = true;
+      topicFilter = "semua";
+      return;
+    }
+    if (topicFilter !== "semua" && !counts.has(topicFilter)) topicFilter = "semua";
+    topicsEl.hidden = false;
+    topicsEl.innerHTML =
+      `<button type="button" class="chip${topicFilter === "semua" ? " on" : ""}" data-topic="semua" aria-pressed="${topicFilter === "semua"}">Semua <span class="chip-n">${allCards.length}</span></button>` +
+      order.map(id => {
+        const on = topicFilter === id;
+        return `<button type="button" class="chip${on ? " on" : ""}" data-topic="${esc(id)}" aria-pressed="${on}">${esc(labels.get(id))} <span class="chip-n">${counts.get(id)}</span></button>`;
+      }).join("");
+  }
+
   function buildPool() {
     syncSourceUI();
+    let allCards;
     if (deckMode === "gambar") {
       const slides = sessionOcclusion();
       const q = norm(query);
-      const cards = [];
+      allCards = [];
       slides.forEach((sl, sIdx) => {
+        const topic = slideTopic(sl);
         (sl.masks || []).forEach((m, mIdx) => {
           const isPerm = Boolean(m.permanent) || String(m.label || "").trim().toLowerCase() === "table";
           if (isPerm) return;
           if (!occAll && !m.mentioned) return;
           const id = `occ|${sIdx}|${mIdx}`;
           if (filter === "sisa" && done.has(id)) return;
-          if (q && !norm((m.label || "") + " " + (sl.title || "")).includes(q)) return;
-          cards.push({
+          if (q && !norm((m.label || "") + " " + (sl.title || "") + " " + topic.label).includes(q)) return;
+          allCards.push({
             id,
             type: "occlusion",
+            topicId: topic.id,
+            topicLabel: topic.label,
             group: sl.title || `Slide ${sl.slide || sIdx + 1}`,
             name: m.label || "Struktur",
             status: m.mentioned ? "terlihat" : "tidak",
@@ -269,18 +335,20 @@
           });
         });
       });
-      return cards;
+    } else {
+      allCards = [];
+      GROUPS.forEach(g => g.items.forEach(item => {
+        if (!matches(g, item)) return;
+        const [name, status, text, slide, time, extra] = item;
+        allCards.push({
+          id: g.id + "|" + name, type: (extra && extra.type) || "basic",
+          topicId: g.id, topicLabel: g.t,
+          group: g.t, name, status, text, slide, time, extra: extra || null
+        });
+      }));
     }
-    const cards = [];
-    GROUPS.forEach(g => g.items.forEach(item => {
-      if (!matches(g, item)) return;
-      const [name, status, text, slide, time, extra] = item;
-      cards.push({
-        id: g.id + "|" + name, type: (extra && extra.type) || "basic",
-        group: g.t, name, status, text, slide, time, extra: extra || null
-      });
-    }));
-    return cards;
+    renderTopics(allCards);
+    return topicFilter === "semua" ? allCards : allCards.filter(c => c.topicId === topicFilter);
   }
 
   function shuffle(list) {
@@ -530,6 +598,15 @@
   scopeBtn.addEventListener("click", () => {
     occAll = !occAll;
     start(buildPool());
+  });
+
+  topicsEl.addEventListener("click", e => {
+    const b = e.target.closest("[data-topic]");
+    if (!b || b.dataset.topic === topicFilter) return;
+    topicFilter = b.dataset.topic;
+    start(buildPool());
+    const active = topicsEl.querySelector(`[data-topic="${CSS.escape(topicFilter)}"]`);
+    if (active) active.scrollIntoView({ block: "nearest", inline: "center" });
   });
 
   prevBtn.addEventListener("click", () => go(-1));
