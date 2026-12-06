@@ -42,18 +42,51 @@
       </div>`;
   }
 
+  /* Fit .occ-stage to the exact rendered pixel aspect ratio of the image so % masks
+     stay pixel-locked on every mobile/desktop screen and never crop horizontally. */
+  const activeFitters = new Set();
+  window.addEventListener("resize", () => activeFitters.forEach(fn => fn()));
+
   /* Pinch-to-zoom, drag-pan, wheel-zoom, and double-tap zoom isolated to the image stage
      so the card/fullscreen buttons stay fixed on screen. */
   function attachZoomPan(viewport) {
     if (!viewport) return;
     const stageEl = viewport.querySelector(".occ-stage");
-    if (!stageEl) return;
+    const img = stageEl && stageEl.querySelector("img");
+    if (!stageEl || !img) return;
+    const isLightbox = viewport.classList.contains("occ-lb-body");
     let scale = 1, tx = 0, ty = 0;
     const ptrs = new Map();
     let pinchStartDist = 0, pinchStartScale = 1;
     let panStartX = 0, panStartY = 0, panOrigX = 0, panOrigY = 0;
     let moved = false;
     let lastTap = 0;
+
+    function fitStage() {
+      if (!viewport.isConnected) { activeFitters.delete(fitStage); return; }
+      if (!img.naturalWidth || !img.naturalHeight) return;
+      const cs = getComputedStyle(viewport);
+      const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+      const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+      const maxW = Math.max(120, viewport.clientWidth - padX);
+      const maxH = isLightbox
+        ? Math.max(120, viewport.clientHeight - padY)
+        : Math.round(window.innerHeight * (window.innerWidth <= 600 ? 0.42 : 0.48));
+      const ratio = img.naturalWidth / img.naturalHeight;
+      let w = maxW;
+      let h = w / ratio;
+      if (h > maxH) {
+        h = maxH;
+        w = h * ratio;
+      }
+      stageEl.style.width = w + "px";
+      stageEl.style.height = h + "px";
+    }
+
+    activeFitters.add(fitStage);
+    if (img.complete && img.naturalWidth) fitStage();
+    img.addEventListener("load", fitStage);
+    requestAnimationFrame(fitStage);
 
     function clamp() {
       if (scale <= 1) { scale = 1; tx = 0; ty = 0; return; }
