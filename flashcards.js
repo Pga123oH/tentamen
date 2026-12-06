@@ -27,17 +27,117 @@
     const masks = ex.masks || [];
     const targetIdx = typeof ex.target === "number" ? ex.target : 0;
     const boxes = masks.map((m, idx) => {
-      const b = m.box || m;
       const isPerm = Boolean(m.permanent) || String(m.label || "").trim().toLowerCase() === "table";
-      const isTarget = !isPerm && idx === targetIdx;
-      const cls = isPerm ? "occ-mask perm" : isTarget ? ("occ-mask target" + (isRevealed ? " revealed" : "")) : "occ-mask other";
+      if (isPerm) return "";
+      const b = m.box || m;
+      const isTarget = idx === targetIdx;
+      const cls = isTarget ? ("occ-mask target" + (isRevealed ? " revealed" : "")) : "occ-mask other";
       return `<div class="${cls}" data-idx="${idx}" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%"></div>`;
     }).join("");
     return `
       <div class="occ-stage">
-        <img src="${esc(ex.image || "")}" alt="${esc(c.group || c.name)}" loading="eager">
+        <img src="${esc(ex.image || "")}" alt="${esc(c.group || c.name)}" loading="eager" draggable="false">
         ${boxes}
       </div>`;
+  }
+
+  /* Pinch-to-zoom, drag-pan, wheel-zoom, and double-tap zoom isolated to the image stage
+     so the card/fullscreen buttons stay fixed on screen. */
+  function attachZoomPan(viewport) {
+    if (!viewport) return;
+    const stageEl = viewport.querySelector(".occ-stage");
+    if (!stageEl) return;
+    let scale = 1, tx = 0, ty = 0;
+    const ptrs = new Map();
+    let pinchStartDist = 0, pinchStartScale = 1;
+    let panStartX = 0, panStartY = 0, panOrigX = 0, panOrigY = 0;
+    let moved = false;
+    let lastTap = 0;
+
+    function clamp() {
+      if (scale <= 1) { scale = 1; tx = 0; ty = 0; return; }
+      const r = viewport.getBoundingClientRect();
+      const maxX = (r.width * (scale - 1)) / 2 + 40;
+      const maxY = (r.height * (scale - 1)) / 2 + 40;
+      tx = Math.max(-maxX, Math.min(maxX, tx));
+      ty = Math.max(-maxY, Math.min(maxY, ty));
+    }
+
+    function apply() {
+      clamp();
+      stageEl.style.transform = scale === 1 ? "" : `translate(${tx}px, ${ty}px) scale(${scale})`;
+      viewport.classList.toggle("zoomed", scale > 1);
+    }
+
+    viewport.addEventListener("pointerdown", e => {
+      if (e.target.closest("button")) return;
+      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      viewport.setPointerCapture(e.pointerId);
+      moved = false;
+      if (ptrs.size === 2) {
+        const [a, b] = [...ptrs.values()];
+        pinchStartDist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        pinchStartScale = scale;
+      } else if (ptrs.size === 1) {
+        panStartX = e.clientX; panStartY = e.clientY;
+        panOrigX = tx; panOrigY = ty;
+      }
+    });
+
+    viewport.addEventListener("pointermove", e => {
+      if (!ptrs.has(e.pointerId)) return;
+      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (ptrs.size === 2) {
+        const [a, b] = [...ptrs.values()];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        scale = Math.max(1, Math.min(4, pinchStartScale * (dist / pinchStartDist)));
+        moved = true;
+        apply();
+      } else if (ptrs.size === 1 && scale > 1) {
+        const dx = e.clientX - panStartX;
+        const dy = e.clientY - panStartY;
+        if (Math.hypot(dx, dy) > 4) moved = true;
+        tx = panOrigX + dx;
+        ty = panOrigY + dy;
+        apply();
+      }
+    });
+
+    function onPointerEnd(e) {
+      if (!ptrs.has(e.pointerId)) return;
+      ptrs.delete(e.pointerId);
+      if (ptrs.size === 1) {
+        const [rem] = [...ptrs.values()];
+        panStartX = rem.x; panStartY = rem.y;
+        panOrigX = tx; panOrigY = ty;
+      }
+      if (e.type === "pointerup" && !moved && ptrs.size === 0) {
+        const now = Date.now();
+        if (now - lastTap < 280) {
+          e.stopPropagation();
+          scale = scale > 1 ? 1 : 2.2;
+          tx = 0; ty = 0;
+          apply();
+          viewport._justZoomed = Date.now();
+          lastTap = 0;
+        } else {
+          lastTap = now;
+        }
+      } else if (moved) {
+        viewport._justZoomed = Date.now();
+      }
+    }
+
+    viewport.addEventListener("pointerup", onPointerEnd);
+    viewport.addEventListener("pointercancel", onPointerEnd);
+
+    viewport.addEventListener("wheel", e => {
+      if (!e.ctrlKey && scale === 1) return;
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+      scale = Math.max(1, Math.min(4, scale * factor));
+      apply();
+    }, { passive: false });
   }
 
   /* ---------- tipe kartu ----------
@@ -71,6 +171,7 @@
           </div>`;
       },
       mount(root, c, isRevealed) {
+        attachZoomPan(root.querySelector(".occ-viewer"));
         const fsBtn = root.querySelector("[data-occ-fs]");
         if (fsBtn) {
           fsBtn.addEventListener("click", e => {
@@ -347,6 +448,7 @@
           </div>`
           : `<div class="deck-actions" data-n="1"><button type="button" class="btn primary" data-act="show">Tampilkan jawaban</button></div>`}
       </div>`;
+    attachZoomPan(lb.querySelector(".occ-lb-body"));
     lb.querySelector("[data-lb-close]")?.addEventListener("click", closeLightbox);
     lb.querySelector("[data-occ-toggle]")?.addEventListener("click", e => {
       e.stopPropagation();
@@ -363,6 +465,8 @@
   }
 
   lb.addEventListener("click", e => {
+    const body = lb.querySelector(".occ-lb-body");
+    if (body && body._justZoomed && Date.now() - body._justZoomed < 320) return;
     const act = e.target.closest("[data-act]")?.dataset.act;
     if (act === "show") { reveal(); return; }
     if (act === "kuasai" || act === "ragu") { answer(act); return; }
@@ -410,6 +514,8 @@
   // Tap the card itself to reveal the answer.
   cardEl.addEventListener("click", e => {
     if (e.target.closest("button")) return;
+    const viewer = cardEl.querySelector(".occ-viewer");
+    if (viewer && viewer._justZoomed && Date.now() - viewer._justZoomed < 320) return;
     if (window.getSelection && String(window.getSelection())) return; // user is selecting text
     reveal();
   });
