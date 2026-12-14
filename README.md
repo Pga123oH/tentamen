@@ -14,6 +14,12 @@ Bukan kunci resmi.
 - Link langsung ke sesi tertentu: `?sesi=1`, `?sesi=2`, `?sesi=3`.
 - Link langsung ke bagian tertentu: tambahkan `#struktur`, `#kata-asisten`, `#klinis`, `#cek`, atau `#tidak-dibahas`.
 
+## Sumber: lecture, tentir, atau keduanya
+
+- Tiap struktur dan sinyal punya tanda sumber. Default `lecture`. Catatan dari rekaman tentir ada di `TENTIR` pada file sesi: `"idGrup|Nama item": ["b" atau "t", "catatan"]` (`b` = ada di lecture dan tentir, `t` = hanya tentir). Item baru yang hanya ada di tentir tetap ditambahkan ke `GROUPS`.
+- Sinyal memakai `src` (`"b"` atau `"t"`) dan `tn` (catatan tentir). Grup di `REMARKS` memakai `src: "t"`.
+- Filter Sumber (Semua, Hanya lecture, Hanya tentir, Keduanya) ada di Sinyal, Struktur, dan Kata asisten.
+
 ## Menambah sesi baru
 
 1. Salin `data/sesi3.js` menjadi `data/sesi4.js`, ganti `id`, `storageKey`, dan isinya.

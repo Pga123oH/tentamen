@@ -5,22 +5,25 @@
 (window.SESSIONS = window.SESSIONS || []).push((() => {
 
 const SIGNALS = [
-  { t: "Foramen omentale (Winslowi)", d: "\"Ini sering muncul jadi pertanyaan.\" Lubang tempat jari bisa masuk di belakang lig. hepatoduodenale. Foramen = lubangnya; bursa omentalis = ruangannya. Tidak ada di PPT Sesi 3.", s: "jelas", sl: "S1: 53", w: "Omentum", top: true },
+  { src: "b", tn: "Ditanya juga di tentir sesi 1: bursa omentalis = ruangan, foramen omentale = pintu masuk.", t: "Foramen omentale (Winslowi)", d: "\"Ini sering muncul jadi pertanyaan.\" Lubang tempat jari bisa masuk di belakang lig. hepatoduodenale. Foramen = lubangnya; bursa omentalis = ruangannya. Tidak ada di PPT Sesi 3.", s: "jelas", sl: "S1: 53", w: "Omentum", top: true },
   { t: "Ductus Stensen vs a. maxillaris", d: "\"Dicatat, jangan ketukar.\" Ductus parotideus berjalan di permukaan m. masseter; a. maxillaris di profunda.", s: "jelas", sl: "5", w: "Glandula saliva", top: true },
-  { t: "Jalur ductus Stensen", d: "Lewat permukaan m. masseter (tidak menembus), lalu menembus m. buccinator, bermuara di papilla parotidea setinggi molar 2 atas.", s: "kuat", sl: "5", w: "Glandula saliva", top: true },
-  { t: "Impressio hepar: cukup empat", d: "Gastrica, renalis, colica, duodenalis. \"Yang lainnya enggak usah\", padahal slide 20 juga memuat suprarenalis, oesophagea, dan tuber omentale.", s: "jelas", sl: "20", w: "Hepar", top: true },
-  { t: "Lien: cukup tiga facies", d: "Facies gastrica, renalis, colica, ditambah hilum dan margo. Extremitas anterior/posterior: \"monggo\", boleh dipelajari (ada di slide 36).", s: "jelas", sl: "36", w: "Lien", top: true },
-  { t: "Capsula Glisson dan area nuda", d: "\"Dicatat.\" Capsula Glisson membungkus seluruh hepar; area nuda tidak tertutup peritoneum, tetapi tetap tertutup capsula Glisson.", s: "kuat", sl: "12", w: "Hepar" },
-  { t: "Fissura umbilicalis", d: "\"Catat\": ada di depan dan di belakang. Di belakang ia terdiri atas fissura lig. venosi + fissura lig. teretis (= fissura sagittalis sinistra).", s: "kuat", sl: "14–15", w: "Hepar" },
+  { src: "b", tn: "Tentir menanyakan organ, saluran, struktur yang ditembus (m. buccinator), dan muara (setinggi molar 2 atas). S kapital.", t: "Jalur ductus Stensen", d: "Lewat permukaan m. masseter (tidak menembus), lalu menembus m. buccinator, bermuara di papilla parotidea setinggi molar 2 atas.", s: "kuat", sl: "5", w: "Glandula saliva", top: true },
+  { src: "b", tn: "Berbeda dari lecture: asisten tentir menjawab impressio perlu dipelajari, termasuk suprarenalis dan oesophagea. Lihat Perlu dicek.", t: "Impressio hepar: cukup empat", d: "Gastrica, renalis, colica, duodenalis. \"Yang lainnya enggak usah\", padahal slide 20 juga memuat suprarenalis, oesophagea, dan tuber omentale.", s: "jelas", sl: "20", w: "Hepar", top: true },
+  { src: "b", tn: "Tentir menanyakan extremitas anterior/posterior, margo superior/inferior, dan facies. Jadi bagian \"monggo\" sebaiknya tetap dipelajari.", t: "Lien: cukup tiga facies", d: "Facies gastrica, renalis, colica, ditambah hilum dan margo. Extremitas anterior/posterior: \"monggo\", boleh dipelajari (ada di slide 36).", s: "jelas", sl: "36", w: "Lien", top: true },
+  { src: "b", tn: "Area nuda ditanya: superior-posterior, tidak dilapisi peritoneum.", t: "Capsula Glisson dan area nuda", d: "\"Dicatat.\" Capsula Glisson membungkus seluruh hepar; area nuda tidak tertutup peritoneum, tetapi tetap tertutup capsula Glisson.", s: "kuat", sl: "12", w: "Hepar" },
+  { src: "b", tn: "Ditanya celah → fissura ligamenti teretis dan fissura ligamenti venosi; ditanya jaringan → ligamen.", t: "Fissura umbilicalis", d: "\"Catat\": ada di depan dan di belakang. Di belakang ia terdiri atas fissura lig. venosi + fissura lig. teretis (= fissura sagittalis sinistra).", s: "kuat", sl: "14–15", w: "Hepar" },
   { t: "Segmen IVa dan IVb", d: "\"Catat\": A = atas, B = bawah.", s: "jelas", sl: "19", w: "Hepar" },
   { t: "Penamaan segmen fisiologis", d: "Tiga kata: kanan/kiri, atas = posterior / bawah = anterior, medial/lateral. Contoh: segmen 7 = posterolateral dextra hepatis.", s: "kuat", sl: "18–19", w: "Hepar" },
-  { t: "Lobus caudatus vs quadratus", d: "Kontraintuitif: caudatus justru menghadap ke atas (dekat lig. venosum dan VCI); quadratus di bawah porta, dekat lig. teres dan vesica fellea.", s: "kuat", sl: "13", w: "Hepar" },
-  { t: "Takik di margo lien", d: "Trik dosen: takik kecil di tepi lien menandai margo superior. Di transkrip dibilang tidak ada namanya, tetapi diagram slide 36 melabelinya incisura splenica. \"Catat.\"", s: "kuat", sl: "36", w: "Lien" },
+  { src: "b", tn: "Tentir: yang superior = caudatus, yang inferior = quadratus; fossa vesicae felleae selalu inferior.", t: "Lobus caudatus vs quadratus", d: "Kontraintuitif: caudatus justru menghadap ke atas (dekat lig. venosum dan VCI); quadratus di bawah porta, dekat lig. teres dan vesica fellea.", s: "kuat", sl: "13", w: "Hepar" },
+  { src: "b", tn: "Tentir: margo superior dikenali dari incisura-nya; margo inferior lebih cembung.", t: "Takik di margo lien", d: "Trik dosen: takik kecil di tepi lien menandai margo superior. Di transkrip dibilang tidak ada namanya, tetapi diagram slide 36 melabelinya incisura splenica. \"Catat.\"", s: "kuat", sl: "36", w: "Lien" },
   { t: "A. vs v. lienalis", d: "Tidak bisa dibedakan di preparat. Cari yang tersambung ke truncus coeliacus, itu arterinya. \"Catat.\"", s: "kuat", sl: "36", w: "Lien" },
   { t: "Produksi saliva", d: "Saat istirahat terbanyak dari glandula submandibularis; saat makan dari glandula parotidea (serosa).", s: "kuat", sl: "4", w: "Glandula saliva" },
   { t: "Inervasi glandula saliva", d: "Parotis oleh CN IX. Submandibularis dan sublingualis oleh CN VII. CN VII menembus parotis tetapi tidak menginervasinya.", s: "kuat", sl: "5", w: "Glandula saliva" },
   { t: "Slide bertanda \"baca speaker notes\"", d: "Slide 12 (lapisan hepar), 14 (fissura), dan 20 (impressio) ditandai \"Baca speaker notes\". Teks PPT yang tersedia tidak memuat notes, jadi isinya belum terbaca di sini. Buka PPT aslinya dan lihat bagian notes.", s: "jelas", sl: "12, 14, 20", w: "PPT" },
-  { t: "Slide \"Nice to know\"", d: "Trigonum cystohepaticum (Calot, slide 26) dan annular pancreas (slide 34) berlabel tambahan, bukan inti.", s: "kira", sl: "26, 34", w: "PPT" }
+  { t: "Slide \"Nice to know\"", d: "Trigonum cystohepaticum (Calot, slide 26) dan annular pancreas (slide 34) berlabel tambahan, bukan inti.", s: "kira", sl: "26, 34", w: "PPT" },
+  {"t": "A. cystica dan trigonum Calot ditanya", "d": "PPT menandainya Nice to know, tetapi asisten tentir menanyakannya: pembuluh → a. cystica, area → trigonum cystohepaticum (Calot).", "s": "jelas", "sl": "26", "w": "Tentir 01:20", "src": "t", "top": true},
+  {"t": "Tulis nama lengkap dengan lienis", "d": "Untuk lien, jangan hanya \"margo superior\" atau \"facies gastrica\"; tulis \"margo superior lienis\", \"facies gastrica lienis\" (atau impressio gastrica lienis).", "s": "jelas", "sl": "36", "w": "Tentir 01:25", "src": "t"},
+  {"t": "Ductus Stensen: S kapital", "d": "Nama orang ditulis dengan huruf kapital. Boleh juga dijawab \"ductus excretorius glandulae parotideae\".", "s": "jelas", "sl": "5", "w": "Tentir 01:00", "src": "t"}
 ];
 
 const GROUPS = [
@@ -70,7 +73,8 @@ const GROUPS = [
     ["Lig. hepatoduodenale dan hepatogastricum", "terlihat", "Hepatoduodenale lebih tebal dan berisi trias; hepatogastricum tipis. Bersama = omentum minus.", "21", "Sistem bilier"],
     ["Omentum majus", "belum", "Tiga ligamen: gastrophrenicum (atas), gastrosplenicum (samping), gastrocolicum (bawah).", "S1: 52", "Omentum"],
     ["Foramen omentale (Winslowi)", "terlihat", "Lubang di belakang lig. hepatoduodenale menuju bursa omentalis.", "S1: 53", "Omentum"],
-    ["V. cava inferior", "terlihat", "Ditunjuk di belakang hepar (sulcus VCI).", "12", "Hepar"]
+    ["V. cava inferior", "terlihat", "Ditunjuk di belakang hepar (sulcus VCI).", "12", "Hepar"],
+    ["A. cystica dan trigonum cystohepaticum (Calot)", "belum", "Soal pembuluh darah di dekat vesica fellea → a. cystica, cabang a. hepatica propria dextra. Soal areanya → trigonum cystohepaticum (Calot), di antara margo inferior hepar, ductus hepaticus communis, dan ductus cysticus. PPT slide 26 menandainya Nice to know, tetapi ditanya di tentir.", "26", "Tentir 01:20"]
   ]},
   { id: "pankreas", t: "Pankreas dan lien", sl: "slide 28–37", items: [
     ["Caput, collum, corpus, cauda pancreatis", "terlihat", "\"4C\": kepala, leher, badan, ekor.", "28", "Pankreas"],
@@ -105,7 +109,8 @@ const REMARKS = [
     ["Trik dari Dokter Arfi", "Takik di tepi lien menandai margo superior.", "36", "Lien"],
     ["Yang nyambung ke coeliacus itu arteri", "Cara menentukan a. lienalis, karena a. dan v. lienalis tidak bisa dibedakan.", "36", "Lien"],
     ["Seperti tempe", "Tekstur bergranul = glandula (saliva, tiroid, pankreas).", "3", "Glandula saliva"]
-  ]}
+  ]},
+  {"t": "Dari tentir", "src": "t", "items": [["Iya, huruf S-nya harus kapital ya", "Ductus Stensen: S kapital karena nama orang. Boleh juga \"ductus excretorius glandulae parotideae\".", "—", "Tentir 01:00"], ["Eh boleh dua-duanya", "Trigonum submandibularis atau fovea submandibularis: keduanya diterima.", "—", "Tentir 01:10"], ["Kalau ditanya celah, tambahin nama fissura", "Ditanya jaringan → ligamentum; ditanya celah → fissura ligamenti venosi atau teretis.", "—", "Tentir 01:15"], ["Pembuluh darah kan pasti arteri", "Soal pembuluh darah di dekat vesica fellea dijawab a. cystica; baru kalau ditanya area, jawab trigonum cystohepaticum (Calot).", "—", "Tentir 01:20"], ["Perlu, guys. Itu perlu.", "Ditanya apakah impressio hepar (esophagea dan lainnya) perlu dipelajari: jawab asisten, perlu.", "—", "Tentir 01:30"], ["Jangan lupa jawabnya margo superioris", "Untuk lien tulis lengkap dengan lienis, jangan hanya \"margo\".", "—", "Tentir 01:25"]]}
 ];
 
 const CLINIC = [
@@ -125,7 +130,9 @@ const CHECKS = [
   ["Margo lien yang tajam", "Margo superior disebut lancip (acutus), lalu dijawab \"acutus di inferior\".", "Slide 36 hanya menyebut margo superior dan inferior. Pengetahuan umum (belum dicek ke buku): margo superior tajam dan bertakik.", "Cek ke atlas.", "Lien"],
   ["Nama takik di margo lien", "Dibilang tidak ada nama anatominya.", "Diagram slide 36 melabeli incisura splenica.", "Boleh sebut incisura splenica; tetap hafalkan bahwa takik menandai margo superior.", "Lien"],
   ["Isi \"speaker notes\" slide 12, 14, 20", "Tidak dibahas lisan secara utuh.", "Teks PPT yang dipakai tidak memuat speaker notes.", "Buka PPT asli dan baca notes untuk slide itu.", "Hepar"],
-  ["Organ terberat", "Hepar disebut organ terberat di tubuh.", "Bila kulit dihitung sebagai organ, kulit lebih berat; hepar adalah organ dalam/kelenjar terberat.", "Perhatikan kata dalam soal.", "Hepar"]
+  ["Organ terberat", "Hepar disebut organ terberat di tubuh.", "Bila kulit dihitung sebagai organ, kulit lebih berat; hepar adalah organ dalam/kelenjar terberat.", "Perhatikan kata dalam soal.", "Hepar"],
+  ["Impressio hepar: cukup empat atau perlu semua", "Dosen di rekaman lecture: cukup empat impressio (gastrica, renalis, colica, duodenalis). Asisten tentir menjawab impressio-impressio itu perlu dipelajari dan menjelaskan semuanya, termasuk oesophagea dan suprarenalis.", "PPT slide 20 memuat suprarenalis, oesophagea, dan tuber omentale selain keempat tadi.", "Pelajari semuanya, minimal posisinya: kiri bawah gastrica dan atasnya oesophagea; kanan dari bawah colica, duodenalis, renalis, suprarenalis.", "Tentir 01:30–01:35"],
+  ["Calot: Nice to know atau ditanya", "Asisten tentir menanyakan a. cystica dan trigonum cystohepaticum (Calot).", "Slide 26: trigonum cystohepaticum berlabel Nice to know.", "Pelajari ringkas: batas, dan a. cystica sebagai isinya.", "Tentir 01:20"]
 ];
 
 const SKIPPED = [
@@ -140,13 +147,51 @@ const SKIPPED = [
   ["Hubungan lien: lien intraperitoneal; medial gaster, posterior ren sinistra, inferior flexura coli sinistra", "37"]
 ];
 
+const TENTIR = {
+  "saliva|Glandula parotidea": ["b", "Struktur granular seperti kacang kedelai di bawah telinga → glandula parotidea. Letaknya di fossa retromandibularis. [tentir 01:00]"],
+  "saliva|Ductus parotideus (Stensen)": ["b", "Boleh dijawab \"ductus Stensen\" (huruf S kapital karena nama orang) atau \"ductus excretorius glandulae parotideae\". Menembus m. buccinator, yang letaknya profunda dan sulit dilihat di kadaver. [tentir 01:00]"],
+  "saliva|Papilla parotidea": ["b", "Muara di vestibulum oris setinggi molar 2 atas. [tentir 01:00]"],
+  "saliva|Glandula submandibularis": ["b", "Ada di struktur rahang bawah, belum di bawah lidah. Lokasinya trigonum submandibularis atau fovea submandibularis (boleh jawab dua-duanya). [tentir 01:05–01:10]"],
+  "saliva|Ductus submandibularis (Wharton)": ["b", "Saluran glandula submandibularis = ductus Wharton, bermuara di caruncula sublingualis. [tentir 01:05]"],
+  "saliva|Caruncula sublingualis": ["b", "Letaknya di tengah, dekat frenulum, dan strukturnya agak besar. Di kadaver belum ada yang benar-benar bisa dibedakan; kalau dekat tengah dan lebih besar, jawab caruncula. [tentir 01:05]"],
+  "saliva|Glandula sublingualis": ["b", "Lebih kecil dan lebih anterior daripada submandibularis. Ductus sublingualis major ke caruncula, minor (banyak) ke plica sublingualis. [tentir 01:05]"],
+  "saliva|Plica sublingualis": ["b", "Struktur kecil di pinggir dengan banyak titik, tidak dekat frenulum = plica sublingualis. [tentir 01:05]"],
+  "hepar|Area nuda": ["b", "Superior-posterior; tidak dilapisi peritoneum (hepar sendiri intraperitoneal). [tentir 01:15]"],
+  "hepar|Lig. coronarium": ["b", "Ligamen di tengah, antara bagian inferior dan superior hepar = lig. coronarium hepatis. [tentir 01:20]"],
+  "hepar|Lig. triangulare dextrum dan sinistrum": ["b", "Yang dekat gaster = sinistrum; yang satunya dextrum. [tentir 01:20]"],
+  "hepar|Lig. falciforme": ["b", "Membagi hepar menjadi lobus dextra dan sinistra (pembagian anatomis). Lobus dextra lebih besar. [tentir 01:10]"],
+  "hepar|Lig. teres hepatis": ["b", "Menggantung di inferior. Ditanya jaringan → ligamentum teres hepatis; ditanya celah → fissura ligamenti teretis. [tentir 01:10, 01:15]"],
+  "hepar|Lig. venosum": ["b", "Ditanya jaringan → ligamentum venosum (dari ductus venosus); ditanya celah → fissura ligamenti venosi. [tentir 01:15]"],
+  "hepar|Porta hepatis": ["b", "Membedakan isinya: v. portae hepatis paling posterior; ductus choledochus ke kanan dan a. hepatica propria ke kiri, keduanya lebih anterior. Kalau tersambung langsung ke vesica fellea → duktus. [tentir 01:15–01:20]"],
+  "hepar|Fissura umbilicalis (sagittalis sinistra)": ["b", "Ditanya celah: tambahkan kata fissura (fissura ligamenti venosi, fissura ligamenti teretis). [tentir 01:15]"],
+  "hepar|Garis Cantlie": ["b", "Garis imajiner dari v. cava inferior ke fossa vesicae felleae; membagi hepar secara fisiologis (pars dextra dan sinistra), sedangkan lig. falciforme membagi secara anatomis. Kalau yang ditunjuk garis tanpa struktur apa pun, jawab Cantlie. [tentir 01:10]"],
+  "hepar|Lobus dextra, sinistra, caudatus, quadratus": ["b", "Fossa vesicae felleae selalu di inferior. Di antara fissura umbilicalis dan pembagian posterior: yang superior = caudatus, yang inferior = quadratus. Jangan terbalik. [tentir 01:10]"],
+  "hepar|Impressio gastrica": ["b", "Sisi sinistra, bagian bawah; di atasnya impressio oesophagea. Asisten: impressio perlu dipelajari. [tentir 01:30–01:35]"],
+  "hepar|Impressio renalis, colica, duodenalis": ["b", "Sisi dextra dari bawah ke atas: colica (paling bawah), duodenalis (dekat vesica fellea), renalis (besar), lalu suprarenalis di atasnya. Asisten: perlu dipelajari. [tentir 01:30–01:35]"],
+  "hepar|Impressio suprarenalis, oesophagea, tuber omentale": ["b", "Suprarenalis paling atas di sisi dextra; oesophagea di atas gastrica di sisi sinistra. Saat ditanya apakah impressio-impressio ini perlu dipelajari, asisten menjawab \"perlu\". Lihat Perlu dicek. [tentir 01:30–01:35]"],
+  "bilier|Ductus hepaticus dexter, sinister, communis": ["b", "Duktus yang berasal dari hepar = ductus hepaticus communis (dari dextra dan sinistra). [tentir 01:20]"],
+  "bilier|Ductus cysticus dan plica spiralis": ["b", "Duktus dari vesica fellea = ductus cysticus. [tentir 01:20]"],
+  "bilier|Ductus choledochus": ["b", "Terbentuk setelah ductus cysticus dan hepaticus communis bersatu; letaknya di porta hepatis sebelah kanan. [tentir 01:15]"],
+  "bilier|Trias porta": ["b", "Urutan posisi: v. portae hepatis paling posterior; ductus choledochus di kanan dan a. hepatica propria di kiri (lebih anterior). Jangan terbalik. [tentir 01:15–01:20, 02:00]"],
+  "bilier|Lig. hepatoduodenale dan hepatogastricum": ["b", "Lig. hepatoduodenale membawa v. portae hepatis, a. hepatica propria, dan ductus choledochus. Di tentir sesi 1 dan 2 ligamen ini juga ditanya sebagai penyusun omentum minus. [tentir 00:30, 02:00]"],
+  "bilier|Foramen omentale (Winslowi)": ["b", "Di tentir sesi 1 juga ditanya: ruangan = bursa omentalis, pintu masuk = foramen omentale. [tentir 00:30]"],
+  "pankreas|Caput, collum, corpus, cauda pancreatis": ["b", "Cauda satu-satunya bagian pancreas yang intraperitoneal; sisanya retroperitoneal. Cara menentukan: cari processus uncinatus dulu; di atasnya collum; sebelum collum = caput; setelah incisura pancreatis = corpus; yang paling ujung = cauda. Hati-hati: vesica fellea fundus-corpus-collum, pancreas caput-collum-corpus-cauda. [tentir 01:20–01:25]"],
+  "pankreas|Processus uncinatus": ["b", "Bagian paling bawah yang tampak terpisah. [tentir 01:25]"],
+  "pankreas|Incisura pancreatis": ["b", "Membagi collum dan corpus. [tentir 01:25]"],
+  "pankreas|Facies gastrica, renalis, colica lienis": ["b", "Lien intraperitoneal. Facies gastrica dekat margo superior; renalis lebih posterior; colica paling bawah, dekat extremitas anterior. Boleh juga ditulis impressio gastrica/renalis/colica lienis. Tulis lengkap, mis. \"facies gastrica lienis\". [tentir 01:25–01:30]"],
+  "pankreas|Hilum lienale": ["b", "Cari hilum dulu (pembuluh keluar-masuk, mengarah ke kiri), baru tentukan extremitas, margo, dan facies. [tentir 01:30]"],
+  "pankreas|Margo superior dan inferior lienis": ["b", "Margo superior punya incisura; margo inferior lebih cembung. Tulis lengkap \"margo superior lienis\", jangan hanya \"margo\". [tentir 01:25–01:30]"],
+  "pankreas|Extremitas, ligamen, dan facies lain lien": ["b", "Extremitas anterior vs posterior ditanya di tentir (lecture bilang \"monggo\", boleh dipelajari). Lien miring: bagian superior lebih ke posterior. Extremitas anterior ada di bawah, dekat colon, permukaannya lebih rata; extremitas posterior batasnya tegas. [tentir 01:25–01:30]"],
+  "bilier|A. cystica dan trigonum cystohepaticum (Calot)": ["t", ""]
+};
+
 return {
   id: "3",
   tab: "Sesi 3",
   tabSub: "Organ aksesori",
   kicker: "Blok I.3 · Praktikum Anatomi · Sesi 3",
   title: "Organ Aksesori Saluran Cerna",
-  lede: "Glandula saliva, hepar, sistem bilier, pankreas, dan lien: organ yang tidak dilewati makanan tetapi membantu pencernaan. Hasil mencocokkan rekaman praktikum dengan PPT Ajar Atrium.",
+  lede: "Glandula saliva, hepar, sistem bilier, pankreas, dan lien: organ yang tidak dilewati makanan tetapi membantu pencernaan. Hasil mencocokkan rekaman praktikum dengan PPT Ajar Atrium. Struktur dan sinyal diberi tanda sumber: lecture, tentir, atau keduanya.",
   storageKey: "tentamen-i3s3-done",
   ledes: {
     sinyal: "Sinyal paling jelas: foramen omentale \"sering muncul\", impressio hepar cukup empat, dan lien cukup tiga facies.",
@@ -155,6 +200,6 @@ return {
   },
   skippedNote: "Transkrip Sesi 3 tidak punya timestamp, jadi label di setiap kartu berisi topik, bukan menit. \"S1:\" berarti nomor slide di PPT Sesi 1.",
   pptName: "I.3 Sesi 3 Accessory Digestive Organ",
-  SIGNALS, GROUPS, REMARKS, CLINIC, CHECKS, SKIPPED
+  SIGNALS, GROUPS, REMARKS, CLINIC, CHECKS, SKIPPED, TENTIR
 };
 })());

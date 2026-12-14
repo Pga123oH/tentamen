@@ -404,7 +404,7 @@
   /* ---------- menggambar ---------- */
   function cardMeta(c) {
     if (!c.slide && !c.time) return "";
-    if (!c.time) return `<div class="meta"><span>Slide ${esc(c.slide)}</span></div>`;
+    if (!c.time) return `<div class="meta"><span>${slideTxt(c.slide)}</span></div>`;
     return meta(c.slide, c.time);
   }
 
@@ -598,7 +598,7 @@
     lb.dataset.state = revealed ? "back" : "front";
     lb.innerHTML = `
       <div class="occ-lb-bar">
-        <span class="fcard-group">${esc(c.group)}${c.slide ? ` · Slide ${esc(c.slide)}` : ""}</span>
+        <span class="fcard-group">${esc(c.group)}${c.slide && c.slide !== "—" ? ` · Slide ${esc(c.slide)}` : ""}</span>
         <span class="occ-lb-meta">
           <span class="deck-count">${i + 1}/${deck.length}</span>
           <button type="button" class="icon-btn" data-lb-close aria-label="Tutup layar penuh">${ICON_CLOSE}</button>

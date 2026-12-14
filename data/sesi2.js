@@ -6,19 +6,22 @@ const SIGNALS = [
   { t: "Limfatik", d: "Sesi 2 tidak akan keluar; sesi lain mungkin. Diucapkan dengan \"kayaknya\", lalu diulang \"catat\".", s: "kuat", sl: "67–73", w: "01:45", top: true },
   { t: "Anomali", d: "Jarang ditanya, paling banyak satu nomor.", s: "kira", sl: "—", w: "01:45" },
   { t: "Nama arteri arcade", d: "Boleh menjawab dengan istilah Latin saja (arcus arteriosus).", s: "jelas", sl: "48, 51", w: "05:00" },
-  { t: "Jejunum vs ileum", d: "Pembeda paling jelas: plicae circulares. Jejunum rapat, ileum jarang. Ini jawaban saat ditanya tips tentamen.", s: "jelas", sl: "51", w: "05:00", top: true },
-  { t: "Taenia coli", d: "Angkatan sebelumnya cukup menjawab \"taenia coli\". Untuk tahun ini belum pasti, jadi tetap hafalkan ketiganya.", s: "belum", sl: "59–61", w: "15:00" },
+  { src: "b", tn: "Empat ciri dibahas berurutan di tentir: arcade, vasa recta, plicae, limfoid. Asisten: preparat akan memperlihatkan ciri itu.", t: "Jejunum vs ileum", d: "Pembeda paling jelas: plicae circulares. Jejunum rapat, ileum jarang. Ini jawaban saat ditanya tips tentamen.", s: "jelas", sl: "51", w: "05:00", top: true },
+  { src: "b", tn: "Taenia libera, omentalis, mesocolica ditanya dengan petunjuk: bersih, lemak seperti jengger ayam (omentalis), paling posterior (mesocolica).", t: "Taenia coli", d: "Angkatan sebelumnya cukup menjawab \"taenia coli\". Untuk tahun ini belum pasti, jadi tetap hafalkan ketiganya.", s: "belum", sl: "59–61", w: "15:00" },
   { t: "Taenia di perlekatan mesocolon transversum", d: "Kalau ditunjuk di sana, jawabannya taenia mesocolica.", s: "jelas", sl: "59–60", w: "15:00" },
-  { t: "Mesocolon sigmoideum", d: "Penunjuk pasti diletakkan dekat colon sigmoideum.", s: "jelas", sl: "39", w: "20:00" },
+  { src: "b", tn: "Lipatan peritoneum yang menyambung ke colon sigmoid ditanyakan di tentir.", t: "Mesocolon sigmoideum", d: "Penunjuk pasti diletakkan dekat colon sigmoideum.", s: "jelas", sl: "39", w: "20:00" },
   { t: "Divertikulum (true/false)", d: "Belum kompetensi kalian, lupakan saja.", s: "jelas", sl: "—", w: "15:00" },
-  { t: "Fascia Camper vs Scarpa", d: "Menyebut salah satunya dianggap benar. Lapisan lemak kuning: sebut Camper.", s: "jelas", sl: "9", w: "45:00" },
-  { t: "Vagina m. recti", d: "Cukup sebut lamina anterior atau posterior, tidak perlu merinci aponeurosis penyusunnya. Disebut \"yang paling ditanya\".", s: "jelas", sl: "19–20", w: "45:00–50:00", top: true },
+  { src: "b", tn: "Asisten tentir: sulit dibedakan di kadaver, jadi kemungkinan tidak ditanya.", t: "Fascia Camper vs Scarpa", d: "Menyebut salah satunya dianggap benar. Lapisan lemak kuning: sebut Camper.", s: "jelas", sl: "9", w: "45:00" },
+  { src: "b", tn: "Asisten tentir: lamina anterior dan posterior akan sering ditanya.", t: "Vagina m. recti", d: "Cukup sebut lamina anterior atau posterior, tidak perlu merinci aponeurosis penyusunnya. Disebut \"yang paling ditanya\".", s: "jelas", sl: "19–20", w: "45:00–50:00", top: true },
   { t: "Aponeurosis", d: "Kemungkinan tidak ditanya sendiri karena ada di mana-mana.", s: "kira", sl: "12", w: "50:00" },
   { t: "M. psoas minor", d: "Kalau ditunjuk, kemungkinan di tendonnya yang putih dan panjang.", s: "kuat", sl: "24", w: "01:00" },
-  { t: "Tiga saraf dinding posterior", d: "Preparat ujian dipilih yang menampakkan ketiganya (subcostalis, iliohypogastricus, ilioinguinalis), jadi bisa dikenali dari urutannya.", s: "kuat", sl: "26", w: "01:10" },
+  { src: "b", tn: "Dijelaskan urutan dari atas dan area persarafannya; hanya ilioinguinalis dan genitofemoralis yang masuk canalis inguinalis.", t: "Tiga saraf dinding posterior", d: "Preparat ujian dipilih yang menampakkan ketiganya (subcostalis, iliohypogastricus, ilioinguinalis), jadi bisa dikenali dari urutannya.", s: "kuat", sl: "26", w: "01:10" },
   { t: "Batas canalis inguinalis", d: "Tampaknya disebut jarang ditanyakan, tetapi teorinya tetap dijelaskan. Audio di bagian ini tidak jelas.", s: "belum", sl: "28", w: "01:15" },
   { t: "Sinonim istilah", d: "Banyak sinonim; rujuk TA2 (Terminologia Anatomica). Referensi bisa membantu membela jawaban.", s: "kuat", sl: "semua", w: "01:40" },
-  { t: "Slide \"Nice to know\"", d: "Hanya slide 56 (intususepsi) yang berlabel tambahan di PPT Sesi 2; bukan inti. Pembagian regio versi 2 (planum transpiloricum dan interspinosum) diberi catatan \"lebih banyak digunakan\" di slide 7.", s: "kira", sl: "7, 56", w: "PPT" }
+  { t: "Slide \"Nice to know\"", d: "Hanya slide 56 (intususepsi) yang berlabel tambahan di PPT Sesi 2; bukan inti. Pembagian regio versi 2 (planum transpiloricum dan interspinosum) diberi catatan \"lebih banyak digunakan\" di slide 7.", s: "kira", sl: "7, 56", w: "PPT" },
+  {"t": "Intra atau retroperitoneal per organ", "d": "Soal konsep: sebut nama organ lalu letaknya. Cauda pancreatis satu-satunya bagian pancreas yang intraperitoneal; duodenum hanya pars superior; colon ascendens dan descendens retro, transversum intra.", "s": "jelas", "sl": "31–44", "w": "Tentir 01:15, 02:05", "src": "t", "top": true},
+  {"t": "Fascia investiens: kenali ototnya dulu", "d": "Soal \"jaringan ikat di superfisial otot X\" akan sering ditanya. Trik: fascia ada di sisi superfisial otot; superficialis di atas obliquus externus, intermedia di atas internus, profunda di atas transversus.", "s": "jelas", "sl": "10–12", "w": "Tentir 01:40, 02:30", "src": "t", "top": true},
+  {"t": "Ostium ileale vs ostium appendicis", "d": "Bisa keluar di kadaver atau organ lepasan. Lihat lubang itu menuju ke mana: besar menuju ileum = ostium ileale, kecil dan lebih inferior menuju appendix = ostium appendicis vermiformis.", "s": "kuat", "sl": "56", "w": "Tentir 02:30", "src": "t"}
 ];
 
 
@@ -44,7 +47,8 @@ const GROUPS = [
     ["Flexura coli dextra dan sinistra", "terlihat", "Dextra letaknya lebih rendah (L2) daripada sinistra (L1).", "57", "15:00"],
     ["Plicae semilunares", "terlihat", "Lipatan mukosa di usus besar.", "59", "20:00"],
     ["Junctio rectosigmoid", "terlihat", "Batasnya saat ketiga taenia menyebar dan tidak lagi berupa pita.", "61", "20:00"],
-    ["Arteri colon dan rectum", "belum", "Slide 58. A. mesenterica superior: a. ileocolica, a. colica dextra, a. colica media. A. mesenterica inferior: a. colica sinistra, aa. sigmoideae, a. rectalis superior. Juga a. rectalis media, inferior, dan a. marginalis coli.", "58", "—"]
+    ["Arteri colon dan rectum", "belum", "Slide 58. A. mesenterica superior: a. ileocolica, a. colica dextra, a. colica media. A. mesenterica inferior: a. colica sinistra, aa. sigmoideae, a. rectalis superior. Juga a. rectalis media, inferior, dan a. marginalis coli.", "58", "—"],
+    ["Bagian colon: ascendens, transversum, descendens", "terlihat", "Soal warna: hijau = colon ascendens, kuning = colon transversum, biru = colon descendens. Caecum di bawah ostium ileale. Untuk letak peritoneal, lihat item intra atau retroperitoneal.", "57", "Tentir 01:50"]
   ]},
   { id: "peritoneum", t: "Peritoneum dan rongganya", sl: "slide 31–44", items: [
     ["Recessus intersigmoideus", "terlihat", "Di antara lengkung colon sigmoideum, di sisi belakangnya.", "41", "15:00–20:00"],
@@ -54,7 +58,9 @@ const GROUPS = [
     ["Peritoneum parietale vs viscerale", "belum", "Parietale: persarafan somatik, nyeri karena tekanan, suhu, laserasi, terlokalisasi baik. Viscerale: persarafan viseral, nyeri karena peregangan dan iritasi kimia, terlokalisasi buruk (nyeri alih).", "31", "—"],
     ["Kompartemen supracolica dan infracolica", "belum", "Dipisahkan mesocolon transversum. Supracolica: recessus hepatorenalis, subphrenici, subhepatici. Infracolica: mesenterium, sulci paracolici dextra dan sinistra, mesoappendix, recessus-recessus ileocaecal, retrocaecal, dan intersigmoideus. Cavitas peritonealis minor = bursa omentalis.", "37–39", "—"],
     ["Excavatio vs spatium", "terlihat", "Excavatio masih di dalam peritoneum; spatium (retropubicum, retroperitoneale) di luarnya. Tiga excavatio (slide 43): rectovesicalis, vesicouterina, rectouterina (cavum Douglas).", "43–44", "40:00"],
-    ["Bursa omentalis dan foramen omentale", "belum", "Kalau ditanya ruangannya, jawaban \"bursa omentalis\" tampaknya sudah cukup. Foramen omentale (epiploicum) = tempat memasukkan jari, di posterior dan lateral lig. hepatoduodenale, menghubungkan cavitas peritonealis major dan minor. Di Sesi 3 asisten bilang foramen ini \"sering muncul\".", "42", "01:35"]
+    ["Bursa omentalis dan foramen omentale", "belum", "Kalau ditanya ruangannya, jawaban \"bursa omentalis\" tampaknya sudah cukup. Foramen omentale (epiploicum) = tempat memasukkan jari, di posterior dan lateral lig. hepatoduodenale, menghubungkan cavitas peritonealis major dan minor. Di Sesi 3 asisten bilang foramen ini \"sering muncul\".", "42", "01:35"],
+    ["Omentum minus dan lig. hepatoduodenale", "terlihat", "Omentum minus = lipatan peritoneum di antara hepar dan gaster/duodenum. Lig. hepatoduodenale (panah hijau) membawa v. portae hepatis, a. hepatica propria, dan ductus choledochus ke hepar.", "—", "Tentir 02:00"],
+    ["Intraperitoneal atau retroperitoneal per organ", "belum", "Soal konsep: sebut organ dan letaknya. Intra: hepar, gaster, colon transversum, jejunum dan ileum, lien, cauda pancreatis, duodenum pars superior. Retro: colon ascendens dan descendens, pancreas selain cauda, duodenum selain pars superior (lihat Perlu dicek tentang pars ascendens).", "31–44", "Tentir 01:15, 02:05–02:10"]
   ]},
   { id: "rectum", t: "Rectum dan anus", sl: "slide 63–66", items: [
     ["Flexura sacralis", "terlihat", "Rectum mengikuti lengkung sacrum.", "64", "20:00"],
@@ -62,7 +68,8 @@ const GROUPS = [
     ["Linea dentata / pectinata", "sulit", "Di bawah columna dan sinus. Beda warna mukosa (hindgut lebih merah, proctodeum lebih pucat) harus dibayangkan.", "66", "30:00–35:00"],
     ["Linea anocutanea (white line of Hilton)", "sulit", "Hanya diperkirakan letaknya; peralihan mukosa ke kutis.", "66", "30:00"],
     ["M. sphincter ani internus dan externus", "sulit", "Internus mengikuti dinding rectum, externus di luarnya. Menurut slide 66: internus di 2/3 proksimal canalis analis, externus di 1/3 distal.", "66", "35:00"],
-    ["Pecten analis dan valvula analis", "belum", "Ikut dilabeli di slide 66. Linea dentata = linea pectinata = linea mucocutanea; pembeda asal hindgut dan proctodeum serta vaskularisasinya.", "66", "—"]
+    ["Pecten analis dan valvula analis", "belum", "Ikut dilabeli di slide 66. Linea dentata = linea pectinata = linea mucocutanea; pembeda asal hindgut dan proctodeum serta vaskularisasinya.", "66", "—"],
+    ["Plica transversa recti dan ampulla recti", "belum", "Lipatan melintang di rectum = plica transversa recti; bagian rectum yang paling besar = ampulla recti. Di tentir sesi 1 juga ditanya cara membedakan ampulla recti (lebar) dari canalis analis (sempit, menjepit).", "63", "Tentir 01:55, 00:40"]
   ]},
   { id: "dinding", t: "Dinding abdomen", sl: "slide 7–24", items: [
     ["Regio dan kuadran abdomen", "belum", "9 regio (2 bidang vertikal, 2 horizontal): hypochondrium, lumbal/flank, inguinal di kanan-kiri, serta epigastrica, umbilical, pubic di tengah. 4 kuadran (1 vertikal, 1 horizontal). Isi: RUQ pylorus, duodenum pars descendens dan horizontalis, lobus hepar dextra, vesica biliaris, ren dan gl. suprarenalis dextra. LUQ gaster, jejunum, ileum proksimal, lien, ren dan gl. suprarenalis sinistra. RLQ caecum, appendix, colon ascendens. LLQ colon descendens dan sigmoideum.", "4–8", "—"],
@@ -84,7 +91,10 @@ const GROUPS = [
     ["Annulus umbilicalis", "terlihat", "Disebut kelihatan di preparat.", "18", "50:00"],
     ["Fossa inguinalis dan a. epigastrica inferior", "belum", "Medial dari a. epigastrica inferior: hernia direk. Lateral: indirek.", "21–22", "55:00–01:00"],
     ["Plica dan fossa di permukaan dalam dinding anterior", "belum", "Plica umbilicalis mediana = urachus yang obliterasi. Medialis = a. umbilicalis pars occlusa. Lateralis = berisi a. dan v. epigastrica inferior. Fossa supravesicalis di antara mediana dan medialis; fossa inguinalis medialis di antara medialis dan lateralis (trigonum Hesselbach, hernia direk); fossa inguinalis lateralis di lateral plica lateralis, sejajar annulus profundus (hernia indirek).", "21–22", "55:00–01:00"],
-    ["M. psoas major dan minor", "sulit", "Minor dikenali dari tendonnya yang panjang; tidak semua preparat bisa dibedakan. Otot dinding posterior lain di slide 24: m. quadratus lumborum dan m. iliacus.", "24", "01:00"]
+    ["M. psoas major dan minor", "sulit", "Minor dikenali dari tendonnya yang panjang; tidak semua preparat bisa dibedakan. Otot dinding posterior lain di slide 24: m. quadratus lumborum dan m. iliacus.", "24", "01:00"],
+    ["M. pyramidalis", "belum", "Otot kecil di bagian bawah rectus abdominis (panah oranye di soal).", "—", "Tentir 01:35"],
+    ["M. quadratus lumborum dan m. iliacus", "belum", "Dinding posterior: quadratus lumborum paling posterior; iliacus di atas fossa iliaca (di atas psoas). Psoas major dari sisi corpus vertebra ke bawah.", "—", "Tentir 01:40"],
+    ["A. epigastrica superior dan inferior", "belum", "Otot dinding anterior medial dialiri a. epigastrica: bagian bawah oleh inferior (cabang a. iliaca externa), bagian atas oleh superior (cabang a. thoracica interna). Asisten sempat salah baca soal (maksudnya cabang dari arteri apa), lalu meralat.", "—", "Tentir 02:20–02:25"]
   ]},
   { id: "saraf", t: "Saraf, regio inguinalis, organ lain", sl: "slide 26–33", items: [
     ["N. subcostalis, iliohypogastricus, ilioinguinalis", "sulit", "Urutan dari atas ke bawah. Subcostalis tepat di bawah costa 12 (bisa diraba). Ilioinguinalis menuju canalis inguinalis. Slide 26: n. thoracoabdominalis (T7–T11) untuk otot dan kulit anterolateral; subcostalis (T12) untuk area di bawah umbilicus dan di atas crista iliaca; iliohypogastricus (L1) untuk kulit di atas crista iliaca, regio inguinalis atas, dan pubis; ilioinguinalis (L1) untuk kulit regio inguinalis bawah, mons pubis, scrotum anterior atau labium majus, dan sisi medial paha.", "26", "01:05–01:10"],
@@ -109,7 +119,8 @@ const REMARKS = [
     ["Hafalin aja", "Diucapkan di antara psoas dan inervasi; kemungkinan tabel vaskularisasi.", "25 (dugaan)", "01:00"],
     ["Cukup kalian pahami", "Penamaan recessus di sekitar ileocaecal.", "40–41", "20:00"],
     ["Intinya konsepnya gitu", "Posisi tiap taenia terhadap perlekatannya.", "59–61", "15:00"]
-  ]}
+  ]},
+  {"t": "Dari tentir", "src": "t", "items": [["Kalau mau aman tulis saja semua", "Soal singkatan: \"Lig.\" boleh, tetapi tulis lengkap \"ligamentum\" kalau mau aman.", "—", "Tentir 02:25"], ["Jadi bakal kita usahain biar kelihatan semua", "Preparat jejunum dan ileum akan disiapkan agar vasa recta, arcade, dan plicae circulares tampak.", "—", "Tentir 02:27"], ["Yang kayak gitu itu bakal sering kita tanya", "Soal jaringan ikat di superfisial otot (fascia investiens) dan vagina m. recti lamina anterior atau posterior sering keluar. Camper dan Scarpa jarang karena sulit dibedakan.", "—", "Tentir 02:30"], ["Bisa kadaver, bisa lepasan", "Ostium ileale dan ostium appendicis bisa keluar di kadaver atau organ lepasan.", "—", "Tentir 02:30"]]}
 ];
 
 const CLINIC = [
@@ -129,7 +140,9 @@ const CHECKS = [
   ["Judul PPT", "Nama file menyebut \"Upper GIT\".", "Slide 1 menyebut \"Lower Gastrointestinal Tract\".", "Pastikan ini file sesi yang benar.", "—"],
   ["Rectum: intra- atau retroperitoneal", "Tidak dibahas di rekaman.", "Slide 53: rectum retroperitoneal. Slide 63: 1/3 atas intraperitoneal, 1/3 tengah retroperitoneal, 1/3 bawah extraperitoneal.", "Pakai pembagian tiga di slide 63.", "—"],
   ["Pars ascendens duodeni", "Duodenum \"retroperitoneal kecuali bagian awalnya\".", "Slide 33 Sesi 2: pars ascendens retroperitoneal. Slide 56 Sesi 1 menulisnya intraperitoneal.", "Pakai versi Sesi 2 (sejalan dengan buku teks), tapi tanyakan bila ada soal.", "01:25"],
-  ["Batas canalis inguinalis", "Audio tidak jelas.", "Tabel slide 28 hasil ekstraksi; pembagian kolom lateral, tengah, medial bisa meleset.", "Lihat gambar slide 28 sebelum menghafal.", "01:15"]
+  ["Batas canalis inguinalis", "Audio tidak jelas.", "Tabel slide 28 hasil ekstraksi; pembagian kolom lateral, tengah, medial bisa meleset.", "Lihat gambar slide 28 sebelum menghafal.", "01:15"],
+  ["Omentum minus: ligamen penyusun", "Asisten tentir menyebut lipatan ini omentum minus dan penyusunnya lig. gastrophrenicum, gastrocolicum (audio: \"gastroko\"), dan gastrosplenicum.", "PPT Sesi 1 slide 53: omentum minus = lig. hepatogastricum dan hepatoduodenale; ketiga ligamen di atas dicatat sebagai penyusun omentum majus.", "Pegang PPT: omentum minus = hepatogastricum + hepatoduodenale. Mungkin asisten menamai lipatan gaster-ke-bawah itu keliru, atau audionya salah dengar.", "Tentir 02:00"],
+  ["Bagian tentir yang tidak terbaca", "Soal arteri yang memperdarahi ruang intercostal 7–9 (panah hijau, slide vaskularisasi) tidak terdengar jawabannya. Beberapa asisten juga salah baca soal (a. epigastrica).", "Transkrip tidak memuat gambar soal.", "Jangan mengandalkan bagian ini. Cek audio atau tanyakan asisten.", "Tentir 02:20–02:25"]
 ];
 
 const SKIPPED = [
@@ -145,13 +158,62 @@ const SKIPPED = [
   ["Limfatik: gaster dan duodenum atas ke nodi coeliaci; duodenum bawah, jejunum, ileum, caecum, appendix, colon ascendens dan 2/3 proksimal transversum ke nodi mesenterici superiores; sisa colon ke mesenterici inferiores; rectum dan canalis analis atas ke iliaci interni, canalis analis di bawah linea pectinata ke inguinales superficiales (sesuai teks PPT)", "67–73"]
 ];
 
+const TENTIR = {
+  "usus-halus|Arterial arcade dan vasa recta": ["b", "Jejunum: arcade 1–2 tingkat, vasa recta panjang. Ileum: arcade bertingkat banyak, vasa recta pendek. Asisten: preparat akan disiapkan agar arcade dan vasa recta kelihatan. [tentir 02:05–02:10, 02:27]"],
+  "usus-halus|Plicae circulares": ["b", "Jejunum: plicae circulares banyak. Ileum: lebih sedikit dan jarang (lebih polos). [tentir 02:10]"],
+  "usus-halus|Pembeda lain jejunum vs ileum": ["b", "Jaringan limfoid: jejunum sedikit, ileum banyak. Di tentir keempat ciri (arcade, vasa recta, plicae, limfoid) dibahas berurutan untuk membedakan keduanya. [tentir 02:10]"],
+  "usus-halus|Peyer's patches": ["b", "Jejunum sedikit, ileum banyak (asisten menyebut \"Peyer\"). [tentir 02:10]"],
+  "usus-halus|Appendix vermiformis": ["b", "Struktur panjang, kecil, menjuntai (panah kuning) = appendix vermiformis. [tentir 01:50, 02:05]"],
+  "usus-halus|Valvula ileocaecalis": ["b", "Lubang yang menuju saluran besar dari ileum = ostium ileale. Ostium ileale besar dan jelas seperti lubang masuk. [tentir 01:50, 02:30]"],
+  "usus-halus|Ostium appendicis vermiformis": ["b", "Lubang kecil, lebih inferior, menuju appendix. Bedakan dari ostium ileale dengan melihat lubang itu menuju ke mana dan ukurannya. Preparat bisa kadaver atau organ lepasan. [tentir 01:50, 02:30]"],
+  "usus-halus|Mesoappendix": ["b", "Lipatan peritoneum yang menyambung ke appendix. Nama lipatan \"meso-\" mengikuti organ yang digantung: mesenterium (usus halus), mesocolon sigmoideum (colon sigmoid). [tentir 02:05]"],
+  "colon|Haustra coli": ["b", "Bagian colon yang menggembung; satu unit gembungan = haustrum. [tentir 01:50]"],
+  "colon|Taenia coli (umum)": ["b", "Penebalan otot polos longitudinal. Soal menunjuk taenia lalu menanyakan jenisnya. [tentir 01:50–01:55]"],
+  "colon|Taenia mesocolica": ["b", "Paling posterior; berhubungan dengan mesocolon, menyambungkan colon ke dinding posterior. [tentir 01:55]"],
+  "colon|Taenia omentalis": ["b", "Paling anterior; berhubungan dengan omentum majus. Petunjuk: ada jaringan lemak seperti jengger ayam (appendices omentales). [tentir 01:55]"],
+  "colon|Taenia libera": ["b", "Yang \"bersih\": tidak berikatan dengan struktur apa pun. [tentir 01:50, 01:55]"],
+  "colon|Flexura coli dextra dan sinistra": ["b", "Dua lekukan yang memisahkan colon menjadi segmen; ditanya berdasarkan posisinya (dextra atau sinistra). [tentir 01:50]"],
+  "peritoneum|Mesenterium dan omentum": ["b", "Soal lipatan peritoneum: namanya mengikuti organ yang digantung. Usus halus → mesenterium, colon sigmoid → mesocolon sigmoideum, appendix → mesoappendix. Lihat juga catatan di Perlu dicek tentang omentum minus vs majus. [tentir 02:00–02:05]"],
+  "peritoneum|Excavatio vs spatium": ["b", "Hijau = excavatio vesicouterina (antara kandung kemih dan uterus), merah = excavatio rectouterina (antara rectum dan uterus): keduanya masih di dalam rongga peritoneum. Biru = spatium retropubicum (di belakang os pubis) dan kuning = spatium retroperitoneale: keduanya di luar peritoneum. [tentir 02:05]"],
+  "rectum|Flexura sacralis": ["b", "Panah yang menunjuk lengkung dekat tulang (os sacrum) = flexura sacralis; yang menunjuk lekukan di dinding rectum sendiri = flexura lateralis. Orientasi soal: symphysis pubis = anterior. [tentir 01:55]"],
+  "rectum|M. sphincter ani internus dan externus": ["b", "Soal bernomor: yang lebih luar = externus, yang lebih dekat canalis analis = internus. [tentir 02:00]"],
+  "dinding|M. obliquus externus (MOEA)": ["b", "Soal gambar: lapis paling superfisial = m. obliquus externus abdominis. [tentir 01:35]"],
+  "dinding|M. obliquus internus (MOIA)": ["b", "Hijau = m. obliquus internus; bedakan dari externus lewat arah seratnya. [tentir 01:40]"],
+  "dinding|M. transversus abdominis": ["b", "Merah = m. transversus abdominis (lapis terdalam). [tentir 01:40]"],
+  "dinding|M. rectus abdominis": ["b", "Soal sering memakai rectus sebagai patokan; fascia di sekitarnya (vagina m. recti) yang ditanya. [tentir 01:35–01:40]"],
+  "dinding|Vagina m. recti lamina anterior dan posterior": ["b", "Biru = lamina anterior (di depan rectus), ungu = lamina posterior (di belakang rectus). Asisten: akan sering ditanya. [tentir 01:35, 01:40, 02:30]"],
+  "dinding|Linea arcuata": ["b", "Membagi dinding menjadi 2/3 superior dan 1/3 inferior. Di atasnya ada lamina anterior dan posterior vagina m. recti; di bawahnya hanya lamina anterior. Garisnya tidak terlihat langsung, letaknya biasanya sekitar intersectio tendinea terakhir. [tentir 01:35–01:40, 02:25]"],
+  "dinding|Intersectiones tendineae": ["b", "Jaringan ikat putih yang memisahkan serat m. rectus abdominis (panah merah di soal). [tentir 01:35]"],
+  "dinding|Linea alba dan linea semilunaris": ["b", "Ungu = linea alba, hijau = linea semilunaris, cokelat = linea arcuata. Kata \"garis\" dalam soal = linea. [tentir 01:35]"],
+  "dinding|Annulus umbilicalis": ["b", "\"Cincin\" dalam bahasa Latin = annulus; cincin di umbilicus = annulus umbilicalis. [tentir 01:35]"],
+  "dinding|Fascia Camper": ["b", "Camper dan Scarpa sulit dibedakan di kadaver (satu lapis subcutis dengan dua lapisan yang saling menempel). Asisten: kemungkinan tidak ditanya. [tentir 02:27]"],
+  "dinding|Fascia Scarpa": ["b", "Lihat catatan tentir pada Fascia Camper: kemungkinan tidak ditanya. [tentir 02:27]"],
+  "dinding|Fascia investiens superficialis dan intermedia": ["b", "Trik: kenali ototnya dulu, fascia ada di sisi superfisial otot. Superficialis di atas obliquus externus, intermedia di atas obliquus internus. Soal \"jaringan ikat di superfisial otot X\" akan sering ditanya. [tentir 01:40–01:45, 02:30]"],
+  "dinding|Fascia investiens profunda": ["b", "Jaringan ikat di superfisial m. transversus abdominis. Contoh soal tentir: otot merah = transversus, ditanya jaringan ikat di atasnya → fascia investiens profunda. [tentir 01:45]"],
+  "dinding|Fascia transversalis, lemak ekstraperitoneal, peritoneum parietale": ["b", "Fascia transversalis paling dalam, di bawah transversus. [tentir 01:40]"],
+  "dinding|Plica dan fossa di permukaan dalam dinding anterior": ["b", "Dinding anterior dilihat dari posterior. Merah = plica umbilicalis mediana, biru = plica umbilicalis medialis (audio: \"seminalis\"), ungu = plica umbilicalis lateralis. Fossa: supravesicalis (hijau, di atas kandung kemih), inguinalis medialis (kuning), inguinalis lateralis. [tentir 01:45]"],
+  "dinding|Fossa inguinalis dan a. epigastrica inferior": ["b", "Soal vaskularisasi: lihat juga item a. epigastrica superior dan inferior. [tentir 02:20–02:25]"],
+  "dinding|M. psoas major dan minor": ["b", "Soal dinding posterior: m. quadratus lumborum paling posterior, m. psoas major dari sisi corpus vertebra ke bawah, m. iliacus di atas fossa iliaca. [tentir 01:40]"],
+  "saraf|N. subcostalis, iliohypogastricus, ilioinguinalis": ["b", "Urutkan dari atas: n. subcostalis (tepat di bawah costa), lalu n. iliohypogastricus, lalu n. ilioinguinalis (sepanjang crista iliaca, masuk canalis inguinalis). Subcostalis dan iliohypogastricus tidak masuk canalis. Area: subcostal di bawah arcus costalis sampai crista iliaca, iliohypogastric sekitar umbilicus ke bawah. [tentir 02:10–02:20]"],
+  "saraf|Funiculus spermaticus dan lig. inguinale": ["b", "Funiculus spermaticus berjalan di canalis inguinalis menuju testis (organ bulat gelap di soal). Pada perempuan isinya lig. teres uteri (lig. rotundum). [tentir 01:45]"],
+  "saraf|N. ilioinguinalis vs r. genitalis n. genitofemoralis": ["b", "Ilioinguinalis menyusur crista iliaca (melingkar ke lateral lalu masuk canalis); genitofemoralis lebih vertikal, berjalan di atas m. psoas major. Keduanya masuk canalis inguinalis (genitofemoralis lewat ramus genitalis). [tentir 02:15–02:20]"],
+  "saraf|Annulus inguinalis dan crus medial/lateral": ["b", "Annulus inguinalis profundus lebih lateral dan lebih dalam (lingkaran merah muda); superficialis lebih medial, dan struktur yang keluar tidak lagi terlapis jaringan ikat. Audio menyebutnya \"intestinalis\", maksudnya inguinalis. [tentir 01:45, 01:50]"],
+  "colon|Bagian colon: ascendens, transversum, descendens": ["t", ""],
+  "peritoneum|Omentum minus dan lig. hepatoduodenale": ["t", ""],
+  "peritoneum|Intraperitoneal atau retroperitoneal per organ": ["t", ""],
+  "rectum|Plica transversa recti dan ampulla recti": ["t", ""],
+  "dinding|M. pyramidalis": ["t", ""],
+  "dinding|M. quadratus lumborum dan m. iliacus": ["t", ""],
+  "dinding|A. epigastrica superior dan inferior": ["t", ""]
+};
+
 return {
   id: "2",
   tab: "Sesi 2",
   tabSub: "Abdomen & GIT bawah",
   kicker: "Blok I.3 · Praktikum Anatomi · Sesi 2",
   title: "Dinding Abdomen & Saluran Cerna Bawah",
-  lede: "Hasil mencocokkan rekaman praktikum dengan teks lengkap PPT Ajar Atrium (termasuk label gambar dan tabel). Isinya: apa yang terlihat di preparat, apa yang kemungkinan keluar saat tentamen, dan apa saja yang ditekankan asisten.",
+  lede: "Hasil mencocokkan rekaman praktikum dengan teks lengkap PPT Ajar Atrium (termasuk label gambar dan tabel). Isinya: apa yang terlihat di preparat, apa yang kemungkinan keluar saat tentamen, dan apa saja yang ditekankan asisten. Struktur dan sinyal diberi tanda sumber: lecture, tentir, atau keduanya.",
   storageKey: "tentamen-i3s2-done",
   ledes: {
     sinyal: "Sinyal paling jelas: limfatik sesi ini kemungkinan tidak keluar, dan anomali paling banyak satu nomor.",
@@ -160,6 +222,6 @@ return {
   },
   skippedNote: 'Rekaman paling rusak di sekitar <span class="mono">00:00</span>, <span class="mono">55:00</span>, dan <span class="mono">01:15–01:40</span>. Kalau punya audionya, putar ulang bagian itu, terutama "yang paling penting ini" di blok <span class="mono">01:25</span>.',
   pptName: "I.3 Sesi 2 Abdominal Wall and GIT",
-  SIGNALS, GROUPS, REMARKS, CLINIC, CHECKS, SKIPPED
+  SIGNALS, GROUPS, REMARKS, CLINIC, CHECKS, SKIPPED, TENTIR
 };
 })());

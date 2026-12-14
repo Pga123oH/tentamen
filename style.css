@@ -223,6 +223,20 @@ main { min-width: 0; min-height: 70vh; }
 .chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .chip.on .dot { box-shadow: 0 0 0 2px var(--paper); }
 
+/* Sumber catatan: lecture, tentir, atau keduanya */
+.src-filter { margin: 0 0 16px; }
+.src-filter .chips { margin-top: 4px; flex-wrap: wrap; overflow: visible; padding-right: 0; -webkit-mask-image: none; mask-image: none; }
+.src-label { font-size: 13px; color: var(--ink-3); }
+.src-help { margin: 8px 0 0; font-size: 12px; line-height: 18px; color: var(--ink-3); }
+.src { font-size: 12px; line-height: 18px; padding: 0 6px; border-radius: 4px; white-space: nowrap; }
+.src-l { color: var(--ink-3); border: 1px solid var(--rule); }
+.src-t { color: var(--ink-2); background: var(--raised); border: 1px solid var(--rule); }
+.src-b { color: var(--accent); background: var(--accent-soft); border: 1px solid transparent; font-weight: 600; }
+.remark-group h3 .src { margin-left: 8px; vertical-align: 2px; font-family: var(--sans); }
+.tn { margin: 4px 0 8px; padding-left: 12px; border-left: 2px solid var(--accent); color: var(--ink-2); font-size: 14px; line-height: 22px; }
+.tn b { display: block; font-size: 12px; line-height: 18px; font-weight: 600; color: var(--accent); }
+.none-src { color: var(--ink-3); font-size: 14px; list-style: none; }
+
 .progress { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
 .bar { flex: 1; height: 8px; border-radius: 4px; background: var(--raised); overflow: hidden; }
 .bar span { display: block; height: 100%; width: 100%; background: var(--st-terlihat); transform-origin: left; transform: scaleX(0); transition: transform .3s var(--ease); }

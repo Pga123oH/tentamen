@@ -9,7 +9,16 @@ const SESSIONS = (window.SESSIONS || []).slice().sort((a, b) => a.id.localeCompa
 /* ---------- helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const meta = (sl, w) => `<div class="meta"><span>Slide ${esc(sl)}</span><span class="mono">${esc(w)}</span></div>`;
+const slideTxt = sl => (sl === "—" ? "Tanpa slide" : `Slide ${esc(sl)}`);
+const meta = (sl, w) => `<div class="meta"><span>${slideTxt(sl)}</span><span class="mono">${esc(w)}</span></div>`;
+/* Sumber: "l" = hanya lecture (rekaman praktikum + PPT), "t" = hanya tentir, "b" = ada di keduanya.
+   Item struktur tanpa catatan tentir dianggap "l". Catatan tentir ada di S.TENTIR: "grup|nama" -> [sumber, catatan]. */
+const SRC = { l: "Lecture", t: "Tentir", b: "Lecture + tentir" };
+let src = "semua";
+const srcOk = x => src === "semua" || { lecture: "l", tentir: "t", keduanya: "b" }[src] === x;
+const tentirOf = (g, n) => (S.TENTIR && S.TENTIR[g.id + "|" + n]) || null;
+const srcOfItem = (g, item) => (tentirOf(g, item[0]) || ["l"])[0];
+const srcTag = x => `<span class="src src-${x}">${SRC[x]}</span>`;
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 let S;                       // current session
@@ -29,39 +38,47 @@ moreBtn.className = "more";
 $("#signal-list").after(moreBtn);
 moreBtn.addEventListener("click", () => {
   const open = $("#signal-list").classList.toggle("all");
-  const hidden = SIGNALS.filter((x, i) => i >= SHOW_SIGNALS && !x.top).length;
+  const hidden = SIGNALS.filter(x => srcOk(x.src || "l")).filter((x, i) => i >= SHOW_SIGNALS && !x.top).length;
   moreBtn.textContent = open ? "Ringkas lagi" : `Tampilkan ${hidden} sinyal lainnya`;
   if (!open) scrollToContent();
 });
 
-function renderStatic() {
-$("#signal-list").classList.remove("all");
-$("#signal-list").innerHTML = SIGNALS.map((x, i) => `
+function renderSignals() {
+  const list = SIGNALS.filter(x => srcOk(x.src || "l"));
+  $("#signal-list").classList.remove("all");
+  $("#signal-list").innerHTML = list.length ? list.map((x, i) => `
   <li class="signal${x.top ? " top" : ""}${i >= SHOW_SIGNALS && !x.top ? " extra" : ""}">
     <span class="rail s-${x.s}"></span>
     <div>
       ${x.top ? '<span class="flag">Paling penting</span>' : ""}
       <h3>${esc(x.t)}</h3>
       <p>${esc(x.d)}</p>
-      <div class="meta"><span class="tag">${STRENGTH[x.s]}</span><span>Slide ${esc(x.sl)}</span><span class="mono">${esc(x.w)}</span></div>
+      ${x.tn ? `<p class="tn"><b>Tentir</b>${esc(x.tn)}</p>` : ""}
+      <div class="meta"><span class="tag">${STRENGTH[x.s]}</span>${srcTag(x.src || "l")}<span>${slideTxt(x.sl)}</span><span class="mono">${esc(x.w)}</span></div>
     </div>
-  </li>`).join("");
-{
-  const hidden = SIGNALS.filter((x, i) => i >= SHOW_SIGNALS && !x.top).length;
+  </li>`).join("") : `<li class="none-src">Tidak ada sinyal dari sumber ini di sesi ini.</li>`;
+  const hidden = list.filter((x, i) => i >= SHOW_SIGNALS && !x.top).length;
   moreBtn.hidden = hidden === 0;
   moreBtn.textContent = `Tampilkan ${hidden} sinyal lainnya`;
 }
 
-$("#remarks").innerHTML = REMARKS.map(g => `
+function renderRemarks() {
+  const groups = REMARKS.filter(g => srcOk(g.src || "l"));
+  $("#remarks").innerHTML = groups.length ? groups.map(g => `
   <div class="remark-group">
-    <h3>${esc(g.t)}</h3>
+    <h3>${esc(g.t)}${g.src ? srcTag(g.src) : ""}</h3>
     ${g.items.map(([q, d, sl, w]) => `
       <div class="quote${g.soft ? " soft" : ""}">
         <blockquote>${esc(q)}</blockquote>
         <p>${esc(d)}</p>
         ${meta(sl, w)}
       </div>`).join("")}
-  </div>`).join("");
+  </div>`).join("") : `<p class="none-src">Tidak ada catatan asisten dari sumber ini di sesi ini.</p>`;
+}
+
+function renderStatic() {
+renderSignals();
+renderRemarks();
 
 $("#clinic").innerHTML = CLINIC.map(([t, d, sl, w]) => `
   <article class="clin"><h3>${esc(t)}</h3><p>${esc(d)}</p>${meta(sl, w)}</article>`).join("");
@@ -98,7 +115,7 @@ let openGroups = new Set();
 
 function updateToggleAll() {
   const btn = $("#toggle-all");
-  btn.disabled = Boolean(query) || filter !== "semua"; // search and filters already open everything
+  btn.disabled = Boolean(query) || filter !== "semua" || src !== "semua"; // search and filters already open everything
   btn.textContent = openGroups.size === GROUPS.length ? "Tutup semua" : "Buka semua";
 }
 
@@ -110,12 +127,14 @@ function highlight(text) {
 }
 
 // Does a structure pass the current search and filter? The card mode (flashcards.js) shares this.
-function matches(g, [n, st, d]) {
+function matches(g, item) {
+  const [n, st, d] = item;
   const id = g.id + "|" + n;
   if (filter === "sisa" && done.has(id)) return false;
   if (!["semua", "sisa"].includes(filter) && st !== filter) return false;
+  if (!srcOk(srcOfItem(g, item))) return false;
   const q = norm(query);
-  return !q || norm(n + " " + d).includes(q);
+  return !q || norm(n + " " + d + " " + ((tentirOf(g, n) || [])[1] || "")).includes(q);
 }
 
 function renderGroups() {
@@ -126,7 +145,7 @@ function renderGroups() {
     if (!rows.length) return "";
     shown += rows.length;
     const groupDone = g.items.filter(i => done.has(g.id + "|" + i[0])).length;
-    const forced = q || filter !== "semua";
+    const forced = q || filter !== "semua" || src !== "semua";
     const open = forced || openGroups.has(g.id);
     return `
       <div class="group${open ? " open" : ""}" data-g="${g.id}">
@@ -136,7 +155,9 @@ function renderGroups() {
           <span class="caret" aria-hidden="true"></span>
         </button>
         <div class="group-body">
-        ${rows.map(([n, st, d, sl, w]) => {
+        ${rows.map(item => {
+          const [n, st, d, sl, w] = item;
+          const tn = tentirOf(g, n);
           const id = g.id + "|" + n;
           const on = done.has(id);
           const cid = "c-" + norm(id).replace(/[^a-z0-9]+/g, "-");
@@ -146,7 +167,8 @@ function renderGroups() {
             <div>
               <div class="item-top"><label class="name" for="${cid}">${highlight(n)}</label><span class="pill ${st}">${STATUS[st]}</span></div>
               <p class="desc">${highlight(d)}</p>
-              ${meta(sl, w)}
+              ${tn && tn[1] ? `<p class="tn"><b>Tentir</b>${highlight(tn[1])}</p>` : ""}
+              <div class="meta"><span>${slideTxt(sl)}</span><span class="mono">${esc(w)}</span>${srcTag(tn ? tn[0] : "l")}</div>
             </div>
           </div>`;
         }).join("")}
@@ -220,6 +242,36 @@ $("#q").addEventListener("input", e => {
   t = setTimeout(() => { query = e.target.value.trim(); renderGroups(); }, 120);
 });
 
+/* ---------- source filter: lecture / tentir / keduanya ---------- */
+const SRC_FILTERS = [["semua", "Semua"], ["lecture", "Hanya lecture"], ["tentir", "Hanya tentir"], ["keduanya", "Keduanya"]];
+{
+  const saved = store.get("tentamen-src");
+  if (SRC_FILTERS.some(([k]) => k === saved)) src = saved;
+}
+
+function renderSrcFilter() {
+  const c = { l: 0, t: 0, b: 0 };
+  GROUPS.forEach(g => g.items.forEach(i => { c[srcOfItem(g, i)]++; }));
+  const n = { semua: ALL.length, lecture: c.l, tentir: c.t, keduanya: c.b };
+  const html = `
+    <span class="src-label">Sumber</span>
+    <div class="chips">${SRC_FILTERS.map(([k, label]) =>
+      `<button type="button" class="chip${k === src ? " on" : ""}" data-src="${k}" aria-pressed="${k === src}">${label}<span class="chip-n">${n[k]}</span></button>`).join("")}</div>
+    <p class="src-help">Lecture: rekaman praktikum dan PPT. Tentir: rekaman sesi tentir asisten. Angka = jumlah struktur.</p>`;
+  document.querySelectorAll(".src-filter").forEach(el => { el.innerHTML = html; });
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest(".src-filter [data-src]");
+  if (!b || b.dataset.src === src) return;
+  src = b.dataset.src;
+  store.set("tentamen-src", src);
+  renderSrcFilter();
+  renderSignals();
+  renderRemarks();
+  renderGroups();
+});
+
 /* ---------- session switching ---------- */
 function setSession(id, { scroll } = {}) {
   S = SESSIONS.find(s => s.id === id) || SESSIONS[0];
@@ -248,6 +300,7 @@ function setSession(id, { scroll } = {}) {
   });
 
   renderStatic();
+  renderSrcFilter();
   renderGroups();
 
   const url = new URL(location.href);
