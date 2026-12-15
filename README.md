@@ -11,7 +11,7 @@ Bukan kunci resmi.
 - `flashcards.js`: mode kartu di bagian Struktur (Daftar | Kartu). Tipe kartu lain didaftarkan di `CARD_TYPES`.
 - `project.md`: selera desain situs ini, untuk disalin ke bagian lain.
 - `style.css`: tampilan terang dan gelap.
-- Link langsung ke sesi tertentu: `?sesi=1`, `?sesi=2`, `?sesi=3`.
+- Link langsung ke sesi tertentu: `?sesi=1`, `?sesi=2`, `?sesi=3`, `?sesi=4`.
 - Link langsung ke bagian tertentu: tambahkan `#struktur`, `#kata-asisten`, `#klinis`, `#cek`, atau `#tidak-dibahas`.
 
 ## Sumber: lecture, tentir, atau keduanya
@@ -22,5 +22,5 @@ Bukan kunci resmi.
 
 ## Menambah sesi baru
 
-1. Salin `data/sesi3.js` menjadi `data/sesi4.js`, ganti `id`, `storageKey`, dan isinya.
-2. Tambahkan `<script src="data/sesi4.js"></script>` di `index.html` sebelum `app.js`.
+1. Salin `data/sesi4.js` menjadi `data/sesi5.js`, ganti `id`, `storageKey`, dan isinya.
+2. Tambahkan `<script src="data/sesi5.js"></script>` di `index.html` sebelum `app.js`.
